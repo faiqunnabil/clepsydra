@@ -10,7 +10,7 @@ import (
 	"github.com/faiqunnabil/clepsydra/memstore"
 )
 
-func Example() {
+func ExampleUnaryServerInterceptor() {
 	perCaller, err := clepsydra.NewLimiter("per-caller", memstore.New(),
 		clepsydra.Quota{Rate: clepsydra.PerSecond(50), Burst: 100})
 	if err != nil {
