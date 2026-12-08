@@ -210,8 +210,8 @@ func TestGateQuotaOverrideRefund(t *testing.T) {
 }
 
 func TestGateAdmitAllocs(t *testing.T) {
-	if debugBuild {
-		t.Skip("the clepsydradebug build allocates per token")
+	if debugBuild || raceEnabled {
+		t.Skip("allocations are only meaningful in a plain build")
 	}
 	s := mustShedder(t, clepsydra.Fixed(1000))
 	g := mustGate(t, clepsydra.WithShedder(s))
