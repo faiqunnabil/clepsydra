@@ -47,7 +47,7 @@ jobs:
           VERSION: ${{ steps.module.outputs.version }}
         run: |
           awk -v v="${VERSION#v}" '
-            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            index($0, "## [" v "]") == 1 { found = 1; next }
             found && /^## \[/ { exit }
             found { print }
           ' CHANGELOG.md > notes.md
