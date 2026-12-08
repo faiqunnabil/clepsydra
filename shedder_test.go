@@ -226,6 +226,56 @@ func TestShedderInvariantsUnderStress(t *testing.T) {
 	}
 }
 
+type summingLimit struct {
+	samples, dropped int
+	badMin           bool
+}
+
+func (l *summingLimit) InitialLimit() int { return 1 << 20 }
+
+func (l *summingLimit) Update(w clepsydra.Window) int {
+	l.samples += w.Samples
+	l.dropped += w.Dropped
+	if w.Samples > 0 && (w.MinRTT > w.AvgRTT || w.MinRTT < 0) {
+		l.badMin = true
+	}
+	return w.Limit
+}
+
+func TestShedderCountsEverySampleOnce(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const goroutines, rounds = 16, 300
+		l := &summingLimit{}
+		s := mustShedder(t, l, clepsydra.WithWindow(time.Millisecond, 2*time.Millisecond, 1))
+		var wg sync.WaitGroup
+		for i := range goroutines {
+			wg.Go(func() {
+				for j := range rounds {
+					tok, ok := s.Acquire(clepsydra.PriorityCritical)
+					if !ok {
+						t.Error("refused below the limit")
+						return
+					}
+					time.Sleep(time.Duration(j%3) * time.Millisecond)
+					tok.Done(clepsydra.Signal(i % 2))
+				}
+			})
+		}
+		wg.Wait()
+		time.Sleep(2 * time.Millisecond)
+		tok, _ := s.Acquire(clepsydra.PriorityDefault)
+		tok.Done(clepsydra.SignalDropped)
+
+		const each = goroutines / 2 * rounds
+		if l.samples != each || l.dropped != each+1 {
+			t.Fatalf("windows saw %d samples and %d drops, want %d and %d", l.samples, l.dropped, each, each+1)
+		}
+		if l.badMin {
+			t.Fatal("a window reported MinRTT outside [0, AvgRTT]")
+		}
+	})
+}
+
 func TestShedderAllocs(t *testing.T) {
 	if debugBuild {
 		t.Skip("the clepsydradebug build allocates per token")
