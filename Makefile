@@ -2,6 +2,8 @@ MODULES := .
 
 .PHONY: all fmt lint test test-race cover fuzz vuln tidy hooks
 
+FUZZTIME ?= 30s
+
 all: lint test
 
 fmt:
@@ -18,6 +20,9 @@ test-race:
 
 cover:
 	@for m in $(MODULES); do (cd $$m && go test -count=1 -coverprofile=coverage.out ./... && go tool cover -func=coverage.out | tail -n 1) || exit 1; done
+
+fuzz:
+	@for m in $(MODULES); do (cd $$m && sh $(CURDIR)/scripts/fuzz.sh $(FUZZTIME)) || exit 1; done
 
 vuln:
 	@for m in $(MODULES); do (cd $$m && go run golang.org/x/vuln/cmd/govulncheck@latest ./...) || exit 1; done
