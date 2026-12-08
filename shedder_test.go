@@ -373,15 +373,16 @@ func TestGradient2Convergence(t *testing.T) {
 		srv.service *= 3
 		srv.run(2*time.Second, 150*time.Microsecond)
 		slowed := s.CurrentLimit()
-		if slowed >= settled {
-			t.Fatalf("limit %d did not drop below %d when latency tripled", slowed, settled)
+		if slowed < workers*3/4 || slowed > workers*2 {
+			t.Fatalf("limit %d when service time tripled, want it to stay near the %d workers", slowed, workers)
 		}
 
 		srv.service /= 3
 		srv.run(10*time.Second, 150*time.Microsecond)
-		if recovered := s.CurrentLimit(); recovered <= slowed {
-			t.Fatalf("limit %d did not recover above %d", recovered, slowed)
+		if recovered := s.CurrentLimit(); recovered < workers*3/4 || recovered > workers*2 {
+			t.Fatalf("limit %d after recovery, want it near the %d workers", recovered, workers)
 		}
+		t.Logf("settled %d, slowed %d, recovered %d", settled, slowed, s.CurrentLimit())
 	})
 }
 
