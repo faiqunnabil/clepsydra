@@ -1,0 +1,80 @@
+goos: windows
+goarch: amd64
+pkg: github.com/faiqunnabil/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12             	 4235126	       276.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4411128	       274.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 3990613	       319.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 3455877	       337.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 3779184	       307.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4352259	       327.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12          	15369284	        95.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12          	15306434	        91.89 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12          	13494998	        88.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12          	13621086	        99.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12          	12677203	        93.20 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12          	12216002	        90.33 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	43601164	        32.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	45427528	        32.33 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	39596532	        30.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	42388747	        27.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	43881942	        28.91 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	39931317	        35.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 8598852	       154.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7622604	       156.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7648592	       158.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7457079	       149.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7739602	       152.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7770696	       156.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/faiqunnabil/clepsydra	32.333s
+PASS
+ok  	github.com/faiqunnabil/clepsydra/clepsydratest	0.574s
+goos: windows
+goarch: amd64
+pkg: github.com/faiqunnabil/clepsydra/httpgate
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkHTTPMiddleware-12    	 3227510	       423.3 ns/op	     120 B/op	       3 allocs/op
+BenchmarkHTTPMiddleware-12    	 3141750	       382.1 ns/op	     120 B/op	       3 allocs/op
+BenchmarkHTTPMiddleware-12    	 3216738	       432.3 ns/op	     120 B/op	       3 allocs/op
+BenchmarkHTTPMiddleware-12    	 2727358	       434.3 ns/op	     120 B/op	       3 allocs/op
+BenchmarkHTTPMiddleware-12    	 2662029	       441.5 ns/op	     120 B/op	       3 allocs/op
+BenchmarkHTTPMiddleware-12    	 2795923	       403.1 ns/op	     120 B/op	       3 allocs/op
+BenchmarkHTTPBaseline-12      	311622586	         3.967 ns/op	       0 B/op	       0 allocs/op
+BenchmarkHTTPBaseline-12      	401870707	         3.014 ns/op	       0 B/op	       0 allocs/op
+BenchmarkHTTPBaseline-12      	341715616	         3.519 ns/op	       0 B/op	       0 allocs/op
+BenchmarkHTTPBaseline-12      	382102083	         3.120 ns/op	       0 B/op	       0 allocs/op
+BenchmarkHTTPBaseline-12      	379867887	         2.994 ns/op	       0 B/op	       0 allocs/op
+BenchmarkHTTPBaseline-12      	409147305	         3.900 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/faiqunnabil/clepsydra/httpgate	16.449s
+goos: windows
+goarch: amd64
+pkg: github.com/faiqunnabil/clepsydra/internal/gcra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGCRA-12    	262567233	         4.699 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-12    	258951187	         4.686 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-12    	234820286	         6.074 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-12    	191254077	         6.683 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-12    	196054083	         5.372 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-12    	247646736	         5.018 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/faiqunnabil/clepsydra/internal/gcra	8.179s
+goos: windows
+goarch: amd64
+pkg: github.com/faiqunnabil/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	34294826	        34.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	36745567	        38.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	35160507	        40.63 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	31952539	        46.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	31384281	        37.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	35127571	        38.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	35172984	        35.43 ns/op	       1 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	40313368	        33.43 ns/op	       1 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	37394244	        33.78 ns/op	       1 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	30722751	        36.51 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	38007999	        33.13 ns/op	       1 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	40631686	        32.74 ns/op	       1 B/op	       0 allocs/op
+PASS
+ok  	github.com/faiqunnabil/clepsydra/memstore	17.424s

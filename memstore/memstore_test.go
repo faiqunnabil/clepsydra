@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"sync/atomic"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -214,17 +215,20 @@ func BenchmarkMemstoreTake(b *testing.B) {
 }
 
 func BenchmarkMemstoreTakeParallel(b *testing.B) {
-	q := clepsydra.Quota{Rate: clepsydra.PerSecond(1_000_000), Burst: 1_000}
+	// A slow rate with a huge burst keeps every key live and allowed, so the
+	// benchmark measures updates of existing keys, not re-insertion.
+	q := clepsydra.Quota{Rate: clepsydra.PerSecond(100), Burst: 1 << 30}
 	s := memstore.New()
 	keys := make([]string, 10_000)
 	for i := range keys {
 		keys[i] = fmt.Sprint("key-", i)
 		mustTakeB(b, s, keys[i], q)
 	}
+	var seed atomic.Int64
 	b.ReportAllocs()
 	b.ResetTimer()
 	b.RunParallel(func(pb *testing.PB) {
-		i := 0
+		i := int(seed.Add(7919))
 		for pb.Next() {
 			_, _ = s.Take(ctx, keys[i%len(keys)], q, 1)
 			i += 7

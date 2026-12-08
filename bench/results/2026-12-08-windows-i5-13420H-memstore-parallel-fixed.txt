@@ -1,0 +1,18 @@
+goos: windows
+goarch: amd64
+pkg: github.com/faiqunnabil/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	40788199	        29.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	42969322	        28.50 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	33575918	        32.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	45046227	        40.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	37553277	        40.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTake/existing-12   	41283361	        37.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	49911822	        22.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	55304635	        22.97 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	54293236	        23.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	55656303	        23.48 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	53348270	        22.93 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	53271301	        23.13 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/faiqunnabil/clepsydra/memstore	17.784s

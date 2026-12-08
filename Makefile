@@ -1,9 +1,11 @@
-MODULES := . redisstore grpcgate prom examples
+MODULES := . redisstore grpcgate prom examples bench sim
 REDIS_IMAGES := redis:6.2-alpine redis:7.4-alpine redis:8-alpine valkey/valkey:7.2-alpine valkey/valkey:8.1-alpine valkey/valkey:9-alpine
 
-.PHONY: all work fmt lint test test-race test-integration cover fuzz vuln tidy hooks
+.PHONY: all work fmt lint test test-race test-integration cover fuzz vuln tidy hooks bench sim
 
 FUZZTIME ?= 30s
+SCENARIO ?= all
+BENCHCOUNT ?= 10
 
 all: lint test
 
@@ -40,3 +42,10 @@ tidy:
 
 hooks:
 	lefthook install
+
+bench:
+	go test -run '^$$' -bench . -benchmem -count $(BENCHCOUNT) ./...
+	cd bench && go test -run '^$$' -bench . -benchmem -count $(BENCHCOUNT) ./...
+
+sim:
+	cd sim && go run . -scenario $(SCENARIO)

@@ -159,6 +159,8 @@ Keys must come from something the client cannot rotate freely: the connection's 
 - [Tuning](docs/tuning.md): choosing quotas, stores, fail policies and shedder parameters
 - [Operations](docs/operations.md): metrics, alerts and runbooks
 - [Security](docs/security.md): keys, proxies and hostile traffic
+- [Benchmarks](docs/benchmarks.md): measured costs and comparisons with other libraries
+- [Simulation](docs/simulation.md): load scenarios comparing no protection, static limits and Gradient2
 - [API reference](https://pkg.go.dev/github.com/faiqunnabil/clepsydra)
 
 ## Requirements

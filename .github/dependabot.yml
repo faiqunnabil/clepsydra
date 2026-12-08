@@ -7,6 +7,8 @@ updates:
       - /grpcgate
       - /prom
       - /examples
+      - /bench
+      - /sim
     schedule:
       interval: weekly
     commit-message:

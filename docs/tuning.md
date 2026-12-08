@@ -62,6 +62,9 @@ A memstore per instance with a quota divided by the instance count is a reasonab
 - **Smoothing** (default 0.2) is how much of each new estimate is applied per window. Lower values react more slowly but oscillate less.
 - **QueueSize** (default 4) is the growth per window and the headroom above capacity.
 - **LongWindow** (default 600 windows) is the memory of the latency baseline. With 1s windows the baseline follows a 10-minute average, so a deploy that changes latency permanently is adopted within minutes.
+- **Initial** (default 20) is the limit before the first window closes. The limit grows by about one per window, so set `Initial` near your expected concurrency to avoid rejections in the first seconds after start.
+
+Gradient2 cannot tell a slower dependency from an overloaded server: both raise RTT. When a dependency slows down while your server has spare workers, the limit still shrinks and requests are rejected that the server could have served (scenario S3 in the [simulation](simulation.md#s3-dependency-3-slower-for-60-seconds)). A `Min` at the worker count bounds that loss.
 
 ### Windows
 
