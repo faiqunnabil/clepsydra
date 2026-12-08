@@ -58,3 +58,19 @@ func ExampleMiddleware() {
 	// 200 "per-ip";a=0;w=1
 	// 429 "per-ip";a=0;w=1
 }
+
+func ExampleClientIP() {
+	clientIP, err := httpgate.ClientIP(httpgate.IPConfig{
+		TrustedProxies: []netip.Prefix{netip.MustParsePrefix("10.0.0.0/8")},
+	})
+	if err != nil {
+		panic(err)
+	}
+
+	r := httptest.NewRequest(http.MethodGet, "/", nil)
+	r.RemoteAddr = "10.0.0.7:51000"
+	r.Header.Set("X-Forwarded-For", "198.51.100.1, 2001:db8:aa:bb::1, 10.0.0.2")
+	key, _ := clientIP(r)
+	fmt.Println(key)
+	// Output: 2001:db8:aa:bb::/64
+}
