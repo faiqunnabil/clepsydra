@@ -1,0 +1,6 @@
+OK
+Content-Type: text/plain; charset=utf-8
+Ratelimit: "per-user";a=2;w=1
+Ratelimit-Policy: "per-ip";q=100;w=100, "per-user";q=3;w=3
+
+ok
