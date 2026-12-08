@@ -17,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Hooks` for decisions, store calls and breaker state changes; optional `slog` warnings.
 - `memstore`: sharded in-memory store on the monotonic clock with a key cap and eviction, no background goroutines.
 - `clepsydratest`: `StoreConformance` suite for third-party stores and a fault-injecting `FaultStore`.
+- `Shedder`: adaptive concurrency limiting with Critical, Default and Sheddable priorities, windowed limit updates and zero-allocation tokens; the `clepsydradebug` build tag detects tokens finished twice.
+- Concurrency limits `Fixed`, `AIMD` and `Gradient2`.
+- `Gate`: one admission decision from a shedder and several rate limit rules, refunding earlier rules when a later one denies.
 - `redisstore`: Redis and Valkey store running GCRA in one Lua script on the server clock, with key hashing, a configurable prefix and script preloading; tested against Redis 6.2 to 8, Valkey 7.2 to 9 and Redis Cluster.
 
 [Unreleased]: https://github.com/faiqunnabil/clepsydra/commits/main

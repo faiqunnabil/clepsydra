@@ -131,6 +131,21 @@ func (l *Limiter) Reset(ctx context.Context, key string) error {
 	return l.withKey(key, func(k string) error { return rs.Reset(ctx, k) })
 }
 
+// refund returns n units of q to key. Errors are ignored: a lost refund
+// only makes the limiter slightly stricter.
+func (l *Limiter) refund(ctx context.Context, key string, q Quota, n int64) {
+	rf, ok := l.store.(Refunder)
+	if !ok || n <= 0 {
+		return
+	}
+	if l.timeout > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, l.timeout)
+		defer cancel()
+	}
+	_ = l.withKey(key, func(k string) error { return rf.Refund(ctx, k, q, n) })
+}
+
 func (l *Limiter) decide(ctx context.Context, key string, q Quota, n int64) (d Decision, denyCached bool, err error) {
 	if err := q.Validate(); err != nil {
 		return l.denied(q, 0), false, err

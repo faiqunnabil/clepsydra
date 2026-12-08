@@ -43,9 +43,14 @@ type Store struct {
 	pressure atomic.Uint64
 }
 
+// entry is held by pointer so updates never assign to the map: assigning
+// to an existing string key replaces the stored key with the caller's,
+// which may alias a reused buffer.
+type entry struct{ tat int64 }
+
 type shard struct {
 	mu      sync.Mutex
-	entries map[string]int64
+	entries map[string]*entry
 	_       [40]byte
 }
 
@@ -87,7 +92,7 @@ func New(opts ...Option) *Store {
 		s.perShard = max(1, (cfg.maxKeys+n-1)/n)
 	}
 	for i := range s.shards {
-		s.shards[i].entries = make(map[string]int64)
+		s.shards[i].entries = make(map[string]*entry)
 	}
 	return s
 }
@@ -108,9 +113,10 @@ func (s *Store) Take(ctx context.Context, key string, q clepsydra.Quota, cost in
 
 	sh.mu.Lock()
 	defer sh.mu.Unlock()
-	tat, exists := sh.entries[key]
-	if !exists {
-		tat = now
+	e, exists := sh.entries[key]
+	tat := now
+	if exists {
+		tat = e.tat
 	}
 	newTAT, r, ok := gcra.Take(tat, now, interval, tau, cost)
 	if !ok {
@@ -118,7 +124,7 @@ func (s *Store) Take(ctx context.Context, key string, q clepsydra.Quota, cost in
 	}
 	if r.Allowed && cost > 0 {
 		if exists {
-			sh.entries[key] = newTAT
+			e.tat = newTAT
 		} else {
 			s.insert(sh, key, newTAT, now)
 		}
@@ -141,15 +147,13 @@ func (s *Store) Refund(ctx context.Context, key string, q clepsydra.Quota, cost 
 	now := s.now()
 	sh.mu.Lock()
 	defer sh.mu.Unlock()
-	tat, ok := sh.entries[key]
+	e, ok := sh.entries[key]
 	if !ok {
 		return nil
 	}
-	if tat = gcra.Refund(tat, now, int64(q.EmissionInterval()), cost); tat <= now {
+	if e.tat = gcra.Refund(e.tat, now, int64(q.EmissionInterval()), cost); e.tat <= now {
 		delete(sh.entries, key)
-		return nil
 	}
-	sh.entries[key] = tat
 	return nil
 }
 
@@ -207,7 +211,7 @@ func (s *Store) insert(sh *shard, key string, tat, now int64) {
 	if s.perShard > 0 && len(sh.entries) >= s.perShard {
 		s.evict(sh, now)
 	}
-	sh.entries[strings.Clone(key)] = tat
+	sh.entries[strings.Clone(key)] = &entry{tat: tat}
 }
 
 // evict drops expired entries from a random sample, or the entry closest
@@ -216,13 +220,13 @@ func (s *Store) evict(sh *shard, now int64) {
 	var victim string
 	var soonest int64
 	seen, removed, found := 0, false, false
-	for k, tat := range sh.entries {
-		if tat <= now {
+	for k, e := range sh.entries {
+		if e.tat <= now {
 			delete(sh.entries, k)
 			s.expired.Add(1)
 			removed = true
-		} else if !found || tat < soonest {
-			victim, soonest, found = k, tat, true
+		} else if !found || e.tat < soonest {
+			victim, soonest, found = k, e.tat, true
 		}
 		if seen++; seen == evictionSample {
 			break
@@ -238,8 +242,8 @@ func (s *Store) evict(sh *shard, now int64) {
 // bounding memory without a background goroutine.
 func (s *Store) cleanup(sh *shard, keep string, now int64) {
 	seen := 0
-	for k, tat := range sh.entries {
-		if tat <= now && k != keep {
+	for k, e := range sh.entries {
+		if e.tat <= now && k != keep {
 			delete(sh.entries, k)
 			s.expired.Add(1)
 		}

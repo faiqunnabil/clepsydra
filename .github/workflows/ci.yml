@@ -60,6 +60,9 @@ jobs:
       - name: Test
         shell: bash
         run: go test -race -count=1 -coverprofile=coverage.out ./...
+      - name: Test debug build
+        shell: bash
+        run: go test -count=1 -tags clepsydradebug ./...
       - name: Coverage
         shell: bash
         run: go tool cover -func=coverage.out | tail -n 1
