@@ -6,6 +6,7 @@ require (
 	github.com/faiqunnabil/clepsydra v0.0.0-20261208043548-3c98c52dbd04
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/common v0.72.0
+	go.uber.org/goleak v1.3.0
 )
 
 require (
