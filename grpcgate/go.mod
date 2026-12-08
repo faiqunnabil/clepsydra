@@ -3,7 +3,7 @@ module github.com/gopolis/clepsydra/grpcgate
 go 1.26.0
 
 require (
-	github.com/gopolis/clepsydra v0.1.0
+	github.com/gopolis/clepsydra v0.1.1-0.20261208093511-ed9af888bdc4
 	go.uber.org/goleak v1.3.0
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972
 	google.golang.org/grpc v1.85.0
