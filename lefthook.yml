@@ -16,4 +16,4 @@ commit-msg:
 pre-push:
   commands:
     test:
-      run: if [ $(go env CGO_ENABLED) = 1 ]; then go test -race -count=1 ./...; else echo cgo disabled, running tests without race detector; go test -count=1 ./...; fi
+      run: if [ $(go env CGO_ENABLED) = 1 ]; then make test-race; else echo cgo disabled, running tests without race detector; make test; fi

@@ -15,6 +15,10 @@ concurrency:
 
 jobs:
   lint:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [., redisstore]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,10 +27,17 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+      - name: Create workspace
+        run: sh scripts/gowork.sh
       - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: v2.15.0
+          working-directory: ${{ matrix.module }}
+          args: --build-tags=integration
       - name: Check go.mod is tidy
+        working-directory: ${{ matrix.module }}
+        env:
+          GOWORK: "off"
         run: go mod tidy -diff
 
   test:
@@ -43,12 +54,40 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
+      - name: Check core has no dependencies
+        shell: bash
+        run: "! grep -q '^require' go.mod"
       - name: Test
         shell: bash
         run: go test -race -count=1 -coverprofile=coverage.out ./...
       - name: Coverage
         shell: bash
         run: go tool cover -func=coverage.out | tail -n 1
+
+  test-modules:
+    strategy:
+      fail-fast: false
+      matrix:
+        go: [1.26.x, 1.27.x]
+        module: [redisstore]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+      - name: Create workspace
+        run: sh scripts/gowork.sh
+      - name: Test against the working tree
+        working-directory: ${{ matrix.module }}
+        run: go test -race -count=1 ./...
+      - name: Build against the published core
+        working-directory: ${{ matrix.module }}
+        env:
+          GOWORK: "off"
+        run: go build ./... && go vet ./...
 
   fuzz:
     runs-on: ubuntu-latest
@@ -63,8 +102,13 @@ jobs:
         run: sh scripts/fuzz.sh 30s
 
   vuln:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [., redisstore]
     runs-on: ubuntu-latest
     steps:
       - uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
         with:
           go-version-input: 1.27.x
+          work-dir: ${{ matrix.module }}

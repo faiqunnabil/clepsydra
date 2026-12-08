@@ -1,0 +1,62 @@
+name: Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  redis:
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - redis:6.2-alpine
+          - redis:7.4-alpine
+          - redis:8-alpine
+          - valkey/valkey:7.2-alpine
+          - valkey/valkey:8.1-alpine
+          - valkey/valkey:9-alpine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Create workspace
+        run: sh scripts/gowork.sh
+      - name: Integration tests
+        working-directory: redisstore
+        env:
+          CLEPSYDRA_REDIS_IMAGE: ${{ matrix.image }}
+        run: go test -tags integration -race -count=1 -timeout 15m -coverprofile=coverage.out ./...
+      - name: Coverage
+        working-directory: redisstore
+        run: go tool cover -func=coverage.out | tail -n 1
+
+  cluster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Create workspace
+        run: sh scripts/gowork.sh
+      - name: Redis Cluster tests
+        working-directory: redisstore
+        env:
+          CLEPSYDRA_REDIS_CLUSTER: "1"
+        run: go test -tags integration -race -count=1 -timeout 15m -run Cluster ./...
