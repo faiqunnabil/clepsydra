@@ -3,7 +3,7 @@ module github.com/faiqunnabil/clepsydra/examples
 go 1.26.0
 
 require (
-	github.com/faiqunnabil/clepsydra v0.0.0-20261208043520-d8ee2e227212
+	github.com/faiqunnabil/clepsydra v0.1.0
 	github.com/faiqunnabil/clepsydra/grpcgate v0.0.0-20261208043520-d8ee2e227212
 	github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208043520-d8ee2e227212
 	github.com/go-chi/chi/v5 v5.5.0

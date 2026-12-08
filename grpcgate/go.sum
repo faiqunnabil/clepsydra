@@ -1,7 +1,7 @@
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/faiqunnabil/clepsydra v0.0.0-20261208042855-97947f92dfb6 h1:vIwNDhOsMbO+hEWuH+uyc6QrOHrpyHK52892TQYmTHg=
-github.com/faiqunnabil/clepsydra v0.0.0-20261208042855-97947f92dfb6/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
+github.com/faiqunnabil/clepsydra v0.1.0 h1:jDEp1sM3FksWcAD5EtZDFuLipc/SbAqPT5WkcLjExfU=
+github.com/faiqunnabil/clepsydra v0.1.0/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
 github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
 github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=

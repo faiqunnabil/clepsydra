@@ -36,8 +36,8 @@ github.com/ebitengine/purego v0.10.1 h1:dewVBCBT2GaMu1SrNTYxQhgQBethzfhiwvZiLGP/
 github.com/ebitengine/purego v0.10.1/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
 github.com/failsafe-go/failsafe-go v0.9.8 h1:NzahTEc+vg6FqCJV0Sy9mgwcaCemB81c8iSHWTF/urU=
 github.com/failsafe-go/failsafe-go v0.9.8/go.mod h1:wMKUFRbxxjWwvwhJttSiim9BaQssrlZV4lk0IwPkwUc=
-github.com/faiqunnabil/clepsydra v0.0.0-20261208044215-b3fe72d7ebfa h1:NpdCXrZfWF6VW0VRQHgpb0PdNiw85eGdBz+kPXG3GfY=
-github.com/faiqunnabil/clepsydra v0.0.0-20261208044215-b3fe72d7ebfa/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
+github.com/faiqunnabil/clepsydra v0.1.0 h1:jDEp1sM3FksWcAD5EtZDFuLipc/SbAqPT5WkcLjExfU=
+github.com/faiqunnabil/clepsydra v0.1.0/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
 github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208044215-b3fe72d7ebfa h1:sWNOtfd5eaF1CIbqpaQSKVjnHnp53Y929oRL1J3yor0=
 github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208044215-b3fe72d7ebfa/go.mod h1:trkD8uPGGjRj9wgqat6JxiThZYYDEhIW2mcQjqkqlX8=
 github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=

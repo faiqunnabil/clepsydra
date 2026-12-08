@@ -32,8 +32,8 @@ github.com/docker/go-units v0.5.0 h1:69rxXcBk27SvSaaxTtLh/8llcHD8vYHT7WSdRZ/jvr4
 github.com/docker/go-units v0.5.0/go.mod h1:fgPhTUdO+D/Jk86RDLlptpiXQzgHJF7gydDDbaIK4Dk=
 github.com/ebitengine/purego v0.10.1 h1:dewVBCBT2GaMu1SrNTYxQhgQBethzfhiwvZiLGP/qyY=
 github.com/ebitengine/purego v0.10.1/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
-github.com/faiqunnabil/clepsydra v0.0.0-20261208043520-d8ee2e227212 h1:fWwUfwpGXl/ABSfRLn//TeuRtnbO9horjsdy1qakd+E=
-github.com/faiqunnabil/clepsydra v0.0.0-20261208043520-d8ee2e227212/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
+github.com/faiqunnabil/clepsydra v0.1.0 h1:jDEp1sM3FksWcAD5EtZDFuLipc/SbAqPT5WkcLjExfU=
+github.com/faiqunnabil/clepsydra v0.1.0/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
 github.com/faiqunnabil/clepsydra/grpcgate v0.0.0-20261208043520-d8ee2e227212 h1:U78ojagMGArFNqV1oi0LfQOUlN8e0wM0q7bIr/hQXcA=
 github.com/faiqunnabil/clepsydra/grpcgate v0.0.0-20261208043520-d8ee2e227212/go.mod h1:NPlO4tg7B49JSXftcxCPGck9IPNkxtnFVLFW70LZOc0=
 github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208043520-d8ee2e227212 h1:BBCW1vy0SLeJ1Pv2tN8kw64WUWF1x6OlFEqqeFnvo0A=
