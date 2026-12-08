@@ -11,6 +11,10 @@ import (
 // an exponential moving average.
 const warmupWindows = 10
 
+// probeWindows is how many consecutive limit reductions are compared to
+// tell queueing behind the limit from a slower service.
+const probeWindows = 3
+
 // Gradient2Config configures Gradient2. Zero fields take their defaults.
 type Gradient2Config struct {
 	// Initial, Min and Max bound the limit. Defaults 20, 10 and 500.
@@ -34,6 +38,18 @@ type gradient2 struct {
 	alpha   float64
 	long    float64
 	windows int
+
+	// shrinking holds the latest windows bound by the limit while it kept
+	// falling, oldest first.
+	shrinking [probeWindows + 1]rttPoint
+	n         int
+	// saved is the long-term RTT from before a slowdown replaced it, or 0.
+	saved float64
+}
+
+type rttPoint struct {
+	limit int
+	rtt   float64
 }
 
 // Gradient2 returns a Limit in the style of Netflix's Gradient2. It
@@ -41,6 +57,12 @@ type gradient2 struct {
 // latency rises beyond Tolerance the limit shrinks towards
 // limit × long/short, otherwise it grows by up to QueueSize, smoothed by
 // Smoothing and clamped to [Min, Max].
+//
+// Queueing behind the limit makes the RTT fall as the limit falls. When
+// several reductions leave the RTT where it was, the service itself got
+// slower, for example a dependency, and shrinking further would only leave
+// workers idle: Gradient2 then takes the current RTT as its baseline, and
+// returns to the earlier one once latency falls well below it.
 func Gradient2(cfg Gradient2Config) (Limit, error) {
 	cfg.Initial = orDefault(cfg.Initial, 20)
 	cfg.Min = orDefault(cfg.Min, 10)
@@ -71,6 +93,7 @@ func (g *gradient2) InitialLimit() int { return g.cfg.Initial }
 func (g *gradient2) Update(w Window) int {
 	limit := min(max(w.Limit, g.cfg.Min), g.cfg.Max)
 	if w.Samples == 0 || w.AvgRTT <= 0 {
+		g.n = 0
 		if w.Dropped > 0 {
 			return max(g.cfg.Min, int(float64(limit)*0.9))
 		}
@@ -87,12 +110,43 @@ func (g *gradient2) Update(w Window) int {
 	if g.long/short > 2 {
 		g.long *= 0.95
 	}
+	if g.saved > 0 && short*g.cfg.Tolerance < g.long {
+		g.long, g.saved = min(g.long, g.saved), 0
+	}
 	if w.MaxInFlight < limit/2 {
+		g.n = 0
 		return limit
+	}
+	if g.slowerNotQueued(limit, short) {
+		if g.saved == 0 {
+			g.saved = g.long
+		}
+		g.long, g.n = short, 0
 	}
 
 	gradient := min(max(g.cfg.Tolerance*g.long/short, 0.5), 1.0)
 	candidate := float64(limit)*gradient + float64(g.cfg.QueueSize)
 	next := float64(limit)*(1-g.cfg.Smoothing) + candidate*g.cfg.Smoothing
 	return min(max(int(math.Round(next)), g.cfg.Min), g.cfg.Max)
+}
+
+// slowerNotQueued records a window bound by the limit and reports whether
+// the last probeWindows reductions, together at least 10%, lowered the RTT
+// by less than half as much as the limit.
+func (g *gradient2) slowerNotQueued(limit int, rtt float64) bool {
+	if g.n > 0 && limit >= g.shrinking[g.n-1].limit {
+		g.n = 0
+	}
+	if g.n == len(g.shrinking) {
+		copy(g.shrinking[:], g.shrinking[1:])
+		g.n--
+	}
+	g.shrinking[g.n] = rttPoint{limit: limit, rtt: rtt}
+	g.n++
+	if g.n < len(g.shrinking) {
+		return false
+	}
+	old := g.shrinking[0]
+	drop := 1 - float64(limit)/float64(old.limit)
+	return drop >= 0.1 && 1-rtt/old.rtt < drop/2
 }
