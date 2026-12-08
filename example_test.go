@@ -40,3 +40,50 @@ func ExampleLimiter_AllowQuota() {
 	fmt.Println(d.Limit, d.Remaining)
 	// Output: 100 99
 }
+
+func ExampleShedder() {
+	limit, err := clepsydra.Gradient2(clepsydra.Gradient2Config{Initial: 50, Max: 200})
+	if err != nil {
+		panic(err)
+	}
+	shedder, err := clepsydra.NewShedder(limit)
+	if err != nil {
+		panic(err)
+	}
+
+	token, ok := shedder.Acquire(clepsydra.PriorityCritical)
+	if !ok {
+		return
+	}
+	fmt.Println(shedder.InFlight())
+	token.Done(clepsydra.SignalSuccess)
+	fmt.Println(shedder.InFlight())
+	// Output:
+	// 1
+	// 0
+}
+
+func ExampleGate() {
+	store := memstore.New()
+	perIP, _ := clepsydra.NewLimiter("per-ip", store, clepsydra.Quota{Rate: clepsydra.PerSecond(100), Burst: 200})
+	perUser, _ := clepsydra.NewLimiter("per-user", store, clepsydra.Quota{Rate: clepsydra.PerMinute(60), Burst: 2})
+	shedder, _ := clepsydra.NewShedder(clepsydra.Fixed(100))
+	gate, err := clepsydra.NewGate(clepsydra.WithShedder(shedder))
+	if err != nil {
+		panic(err)
+	}
+
+	for range 3 {
+		admission, d := gate.Admit(context.Background(), clepsydra.PriorityDefault,
+			clepsydra.Check{Limiter: perIP, Key: "203.0.113.9"},
+			clepsydra.Check{Limiter: perUser, Key: "user-42"})
+		fmt.Println(d.Outcome, d.Rule, d.Remaining)
+		if d.OK() {
+			admission.Done(clepsydra.SignalSuccess)
+		}
+	}
+	// Output:
+	// allowed per-user 1
+	// allowed per-user 0
+	// rate_limited per-user 0
+}
