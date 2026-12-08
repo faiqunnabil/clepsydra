@@ -2,6 +2,8 @@ module github.com/gopolis/clepsydra/bench
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/failsafe-go/failsafe-go v0.9.8
 	github.com/go-redis/redis_rate/v10 v10.0.1

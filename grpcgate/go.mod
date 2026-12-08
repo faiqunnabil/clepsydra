@@ -2,6 +2,8 @@ module github.com/gopolis/clepsydra/grpcgate
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/gopolis/clepsydra v0.2.0
 	go.uber.org/goleak v1.3.0

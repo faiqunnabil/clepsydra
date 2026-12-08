@@ -35,7 +35,7 @@ fuzz:
 	@for m in $(MODULES); do (cd $$m && sh $(CURDIR)/scripts/fuzz.sh $(FUZZTIME)) || exit 1; done
 
 vuln:
-	@for m in $(MODULES); do (cd $$m && go run golang.org/x/vuln/cmd/govulncheck@latest ./...) || exit 1; done
+	@for m in $(MODULES); do (cd $$m && go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...) || exit 1; done
 
 tidy:
 	@for m in $(MODULES); do (cd $$m && GOWORK=off go mod tidy) || exit 1; done
