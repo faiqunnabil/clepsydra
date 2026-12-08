@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `httpgate`: `net/http` middleware with 429 and 503 problem responses, IETF draft-12 `RateLimit-Policy` and `RateLimit` headers, optional legacy headers, `Retry-After` with jitter for overload, and a response writer that keeps flushing, hijacking and `http.ResponseController` working.
 - `httpgate` key functions: `ClientIP` with trusted proxies, `X-Forwarded-For`, `Forwarded`, `X-Real-IP`, `CF-Connecting-IP` and IPv6 /64 grouping, plus `Header`, `ContextValue`, `Static` and `Compose`.
 - `grpcgate`: unary and stream server interceptors answering `ResourceExhausted` with `QuotaFailure` and `RetryInfo`, `Unavailable` with `RetryInfo` and `grpc-retry-pushback-ms`, the same rate limit headers as `httpgate`, and `PeerIP`, `Metadata` and `Method` key functions; health and reflection are always exempt.
+- `prom`: Prometheus collector for decisions, store latency, breaker state, deny cache hits, shedder limit, in-flight, rejections and RTT, and memstore keys and evictions, with no key-derived labels.
+- `Shedder.Name`.
 - `redisstore`: Redis and Valkey store running GCRA in one Lua script on the server clock, with key hashing, a configurable prefix and script preloading; tested against Redis 6.2 to 8, Valkey 7.2 to 9 and Redis Cluster.
 
 [Unreleased]: https://github.com/faiqunnabil/clepsydra/commits/main
