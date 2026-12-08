@@ -109,18 +109,18 @@ func TestGradient2GrowsAtSteadyLatency(t *testing.T) {
 	}
 }
 
-func TestGradient2ShrinksWhenLatencyRises(t *testing.T) {
+func TestGradient2ShrinksWhenQueueing(t *testing.T) {
 	l := newGradient2(t, clepsydra.Gradient2Config{Initial: 200, Tolerance: 1})
 	limit := 200
 	for range 20 {
 		limit = l.Update(clepsydra.Window{Limit: limit, Samples: 100, AvgRTT: 10 * time.Millisecond, MaxInFlight: limit})
 	}
 	before := limit
-	for range 20 {
-		limit = l.Update(clepsydra.Window{Limit: limit, Samples: 100, AvgRTT: 40 * time.Millisecond, MaxInFlight: limit})
+	for range 40 {
+		limit = l.Update(clepsydra.Window{Limit: limit, Samples: 100, AvgRTT: kneeRTT(limit, 50, 10*time.Millisecond), MaxInFlight: limit})
 	}
-	if limit >= before {
-		t.Fatalf("limit %d did not shrink from %d when latency quadrupled", limit, before)
+	if limit > 50*3/2 {
+		t.Fatalf("limit went from %d to %d with a queue forming above 50, want it near 50", before, limit)
 	}
 }
 
@@ -142,5 +142,45 @@ func TestGradient2DecaysStaleBaseline(t *testing.T) {
 	}
 	if limit < 100 {
 		t.Fatalf("limit %d shrank after latency dropped", limit)
+	}
+}
+
+// kneeRTT models a server with knee workers: the RTT stays at base while
+// the limit is below the knee and grows in proportion above it, as a queue
+// forms.
+func kneeRTT(limit, knee int, base time.Duration) time.Duration {
+	return time.Duration(float64(base) * max(1, float64(limit)/float64(knee)))
+}
+
+func TestGradient2RidesOutSlowerService(t *testing.T) {
+	const knee = 30
+	newRun := func() func(base time.Duration) int {
+		l := newGradient2(t, clepsydra.Gradient2Config{})
+		limit := 20
+		return func(base time.Duration) int {
+			limit = l.Update(clepsydra.Window{Limit: limit, Samples: 1000, AvgRTT: kneeRTT(limit, knee, base), MaxInFlight: limit})
+			return limit
+		}
+	}
+	step, control := newRun(), newRun()
+	var limit, steady int
+	for range 100 {
+		limit, steady = step(10*time.Millisecond), control(10*time.Millisecond)
+	}
+	lowest := limit
+	for range 60 {
+		limit, steady = step(30*time.Millisecond), control(10*time.Millisecond)
+		lowest = min(lowest, limit)
+	}
+	slowed := limit
+	for range 40 {
+		limit, steady = step(10*time.Millisecond), control(10*time.Millisecond)
+	}
+	t.Logf("lowest %d, slowed %d, recovered %d, never slowed %d", lowest, slowed, limit, steady)
+	if lowest < knee*3/4 || slowed < knee || slowed > 2*knee {
+		t.Errorf("with a 3x slower service the limit fell to %d and ended at %d, want it to stay near the knee of %d", lowest, slowed, knee)
+	}
+	if limit < steady*85/100 || limit > steady*115/100 {
+		t.Errorf("limit %d after recovery, want within 15%% of %d, the limit without a slowdown", limit, steady)
 	}
 }
