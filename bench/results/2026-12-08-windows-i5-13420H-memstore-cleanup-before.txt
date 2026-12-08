@@ -1,0 +1,140 @@
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	39925870	        28.83 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	53150259	        22.24 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4565439	       269.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15577941	        76.97 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	44142963	        27.61 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	57096186	        25.99 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4525113	       257.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15789514	        76.03 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	42552436	        28.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	56539380	        41.00 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4309052	       263.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15482312	       114.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	43369992	        27.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	61873400	        32.83 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4729885	       255.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15985016	        78.82 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	36969715	        31.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	49804516	        22.74 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 3912168	       318.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	12315283	        88.28 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	43717916	        27.50 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	59194302	        50.17 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4692962	       258.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15748176	        75.96 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	29863299	        35.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	57638930	        38.15 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4358244	       263.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15408735	        75.91 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	41523352	        27.59 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	56661572	        27.38 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4643354	       272.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15033355	        80.51 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	36777888	        30.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	51101666	        64.34 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4385910	       277.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15387652	        80.46 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra/memstore
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkMemstoreTake/existing-12   	37886440	        31.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMemstoreTakeParallel-12    	49926150	        22.63 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit-12       	 4684824	       265.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLimiterAllow-12    	15154652	        92.02 ns/op	       0 B/op	       0 allocs/op
+PASS

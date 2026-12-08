@@ -13,7 +13,7 @@ All numbers on this page are measured, not targets, and are published as they ca
 | Redis | `redis:8-alpine` in Docker Desktop 29.9 on the same machine |
 | Date | 2026-12-08 |
 
-A laptop under Windows is a noisy environment: turbo boost, background processes and the power plan move results by 10–30% between runs, and the `±` columns show it. The PRD targets assume Linux on a modern x86-64 server; treat these numbers as an upper bound. The nightly workflow reruns everything on a GitHub-hosted Linux runner and keeps the output as an artifact.
+A laptop under Windows is a noisy environment: turbo boost, background processes and the power plan move results by 10–30% between runs, and the `±` columns show it. The i5-13420H mixes performance and efficiency cores, and a single run can land on an efficiency core and take three times as long; before-and-after comparisons on this page therefore alternate the two test binaries run by run, so both see the same conditions. The PRD targets assume Linux on a modern x86-64 server; treat these numbers as an upper bound. The nightly workflow reruns everything on a GitHub-hosted Linux runner and keeps the output as an artifact.
 
 ## Reproduce
 
@@ -36,13 +36,13 @@ go run golang.org/x/perf/cmd/benchstat@latest results.txt
 | `BenchmarkLimiterAllow` (memstore) | ≤ 120 | 92.6 ± 7% | 0 | 0 | Met |
 | `BenchmarkShedderAcquireDone` | ≤ 80 | 24.8 ± 3% | 0 | 0 | Met |
 | `BenchmarkShedderParallel` | report contention | 71.8 ± 8% | 0 | 0 | 3× serial: the shared in-flight counter |
-| `BenchmarkGateAdmit` (shedder and two memstore rules) | ≤ 300 | 273 ± 22% | 0 | 0 | Met, within noise |
+| `BenchmarkGateAdmit` (shedder and two memstore rules) | ≤ 300 | 213 ± 14% | 0 | 0 | Met |
 | `BenchmarkHTTPMiddleware` (minus the empty handler, 3.3 ns) | ≤ 1500 | 428 ± 11% | ≤ 3 | 3 | Met |
 | `BenchmarkRedisTake` (local container) | report p50/p99 | see [Redis](#redis) | report | 23 | Reported |
 
-- `BenchmarkGateAdmit` is a shedder cycle plus two limiter calls, so it tracks those benchmarks. The first run measured 314 ns, 5% over target; after the shedder change below it measured 273 ns, but the run-to-run noise on this machine (± 22%) is larger than the difference, so treat the target as borderline met.
+- `BenchmarkGateAdmit` is a shedder cycle plus two limiter calls, so it tracks those benchmarks. The first run measured 314 ns, 5% over target. After the shedder change below it measured 273 ns, within noise; batching the memstore cleanup then brought it to 213 ns, 19% below the same-session baseline of 264 ns (p = 0.002, alternated runs).
 - The shedder rows were measured again after the window accumulator was sharded (see [Adaptive concurrency limiter](#adaptive-concurrency-limiter)); raw output in `bench/results/2026-12-08-windows-i5-13420H-shedder-{mutex,sharded}.txt`.
-- `BenchmarkMemstoreTakeParallel` updates existing keys from 12 threads at about 43 million operations a second in total. A CPU profile shows a third of the time in the cleanup that samples the shard for expired keys on every write, and a quarter in shard mutexes, which the cleanup holds longer. Sampling less often is a candidate for a later release. The first measurement of this benchmark started every goroutine at the same key and let keys expire between visits; it was fixed before these numbers were taken.
+- `BenchmarkMemstoreTakeParallel` updates existing keys from 12 threads at about 43 million operations a second in total. A CPU profile showed a quarter of the time in the cleanup that sampled the shard for expired keys on every write, most of it in starting a map iteration. Cleanup now runs on every 16th write of a shard and inspects 32 entries, the same two per write as before, which drops its share of the profile from 26% to 15%. Two per write is the floor: at one per write a stream of one-off keys arrives as fast as it is reclaimed and the expired backlog grows without bound, which `TestCleanupBoundsExpiredKeys` guards against. Wall-clock results for this benchmark vary by ± 40–70% between alternated runs on this machine, too much to report a speedup; raw output in `bench/results/2026-12-08-windows-i5-13420H-memstore-cleanup-{before,after}.txt`. The first measurement of this benchmark started every goroutine at the same key and let keys expire between visits; it was fixed before these numbers were taken.
 - The three allocations in the HTTP middleware are the `RateLimit` and `RateLimit-Policy` header values and the header slice; a deny with no rules allocates none.
 
 ## Comparison with other libraries (PRD §16.2)
