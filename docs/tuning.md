@@ -64,7 +64,7 @@ A memstore per instance with a quota divided by the instance count is a reasonab
 - **LongWindow** (default 600 windows) is the memory of the latency baseline. With 1s windows the baseline follows a 10-minute average, so a deploy that changes latency permanently is adopted within minutes.
 - **Initial** (default 20) is the limit before the first window closes. The limit grows by about one per window, so set `Initial` near your expected concurrency to avoid rejections in the first seconds after start.
 
-Gradient2 cannot tell a slower dependency from an overloaded server: both raise RTT. When a dependency slows down while your server has spare workers, the limit still shrinks and requests are rejected that the server could have served (scenario S3 in the [simulation](simulation.md#s3-dependency-3-slower-for-60-seconds)). A `Min` at the worker count bounds that loss.
+A slower dependency and an overloaded server both raise RTT. Gradient2 tells them apart by how the RTT responds to its own cuts: queueing behind the limit drains as the limit falls, a slower service does not. When three consecutive reductions leave the RTT where it was, Gradient2 adopts the current RTT as its baseline instead of shrinking further, and restores the earlier baseline once latency falls back (scenario S3 in the [simulation](simulation.md#s3-dependency-3-slower-for-60-seconds)). It takes those three windows to notice, so the limit can briefly dip below your worker count; a `Min` at the worker count removes that dip.
 
 ### Windows
 

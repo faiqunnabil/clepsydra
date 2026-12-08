@@ -84,13 +84,15 @@ L'        = round(L × (1 − Smoothing) + candidate × Smoothing), clamped to [
 - If the baseline is more than twice the current latency (for example after a slow start), it decays by 5% per window, so a stale baseline cannot pin the limit high.
 - A window that used less than half the limit leaves the limit unchanged, so idle periods do not inflate it.
 
+**A slower service is not overload.** Below the capacity `C`, nothing queues behind the limit and the RTT does not depend on `L`; above it, `short ≈ base × L / C`, so cutting `L` lowers the RTT in proportion. Gradient2 uses that difference. It keeps the last three consecutive reductions of the limit in windows that used at least half of it, and when they lowered the limit by at least 10% but the RTT by less than half as much, the higher RTT is not queueing (a slower dependency, a slower disk): shrinking further would only idle workers. It then sets `long = short`, so the gradient is 1 again and the limit settles at `Tolerance × C + QueueSize` around the new latency, and remembers the old baseline. When a later window's RTT is more than `Tolerance` times below the baseline, the slowdown has ended and the old baseline returns.
+
 **Where it settles.** Above capacity, `short ≈ long × L / C`. The limit stops moving when `L = L × Tolerance × C / L + QueueSize`, that is:
 
 ```
 L* = Tolerance × C + QueueSize
 ```
 
-With the default `Tolerance = 1.5`, Gradient2 deliberately runs about 50% above true capacity plus `QueueSize`. That trades some queueing latency for throughput: a short queue keeps workers busy. Set `Tolerance` closer to 1 to keep latency near the unloaded baseline at the cost of some throughput. `TestGradient2Convergence` simulates `C = 30` workers with `Tolerance = 1` and checks that the limit settles within 25% of 30. The test also triples service time, checks that the limit drops, and checks that it recovers.
+With the default `Tolerance = 1.5`, Gradient2 deliberately runs about 50% above true capacity plus `QueueSize`. That trades some queueing latency for throughput: a short queue keeps workers busy. Set `Tolerance` closer to 1 to keep latency near the unloaded baseline at the cost of some throughput. `TestGradient2Convergence` simulates `C = 30` workers with `Tolerance = 1` and checks that the limit settles within 25% of 30. The test also triples service time and checks that the limit stays near 30 rather than collapsing, then that it settles near 30 again after recovery. `TestGradient2RidesOutSlowerService` checks the same on the `short ≈ base × max(1, L / C)` model against a run without a slowdown.
 
 ### AIMD
 
