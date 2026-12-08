@@ -13,9 +13,9 @@ import (
 	"google.golang.org/grpc/health"
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/grpcgate"
-	"github.com/faiqunnabil/clepsydra/memstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/grpcgate"
+	"github.com/gopolis/clepsydra/memstore"
 )
 
 func newServer() (*grpc.Server, error) {

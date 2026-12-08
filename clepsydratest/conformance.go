@@ -14,7 +14,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 // retryTolerance absorbs clock granularity for stores that use a wall or

@@ -11,7 +11,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/peer"
 
-	"github.com/faiqunnabil/clepsydra/grpcgate"
+	"github.com/gopolis/clepsydra/grpcgate"
 )
 
 func callContext(remote string, md ...string) context.Context {

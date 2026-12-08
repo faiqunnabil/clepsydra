@@ -5,9 +5,9 @@ package grpcgate_test
 import (
 	"google.golang.org/grpc"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/grpcgate"
-	"github.com/faiqunnabil/clepsydra/memstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/grpcgate"
+	"github.com/gopolis/clepsydra/memstore"
 )
 
 func ExampleUnaryServerInterceptor() {

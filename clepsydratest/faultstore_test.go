@@ -9,9 +9,9 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/clepsydratest"
-	"github.com/faiqunnabil/clepsydra/memstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/clepsydratest"
+	"github.com/gopolis/clepsydra/memstore"
 )
 
 var (

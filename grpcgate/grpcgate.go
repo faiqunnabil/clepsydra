@@ -28,8 +28,8 @@ import (
 	"google.golang.org/protobuf/protoadapt"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/httpgate"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/httpgate"
 )
 
 // KeyFunc extracts a rate limit key for a call. ok false skips the rule

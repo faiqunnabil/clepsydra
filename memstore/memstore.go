@@ -19,8 +19,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/internal/gcra"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/internal/gcra"
 )
 
 const (

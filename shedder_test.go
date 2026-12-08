@@ -11,7 +11,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 func mustShedder(t *testing.T, l clepsydra.Limit, opts ...clepsydra.ShedderOption) *clepsydra.Shedder {

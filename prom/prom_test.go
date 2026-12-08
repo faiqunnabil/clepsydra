@@ -14,10 +14,10 @@ import (
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/prometheus/common/expfmt"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/clepsydratest"
-	"github.com/faiqunnabil/clepsydra/memstore"
-	"github.com/faiqunnabil/clepsydra/prom"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/clepsydratest"
+	"github.com/gopolis/clepsydra/memstore"
+	"github.com/gopolis/clepsydra/prom"
 )
 
 var ctx = context.Background()

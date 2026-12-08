@@ -1,11 +1,11 @@
-module github.com/faiqunnabil/clepsydra/examples
+module github.com/gopolis/clepsydra/examples
 
 go 1.26.0
 
 require (
-	github.com/faiqunnabil/clepsydra v0.1.0
-	github.com/faiqunnabil/clepsydra/grpcgate v0.1.0
-	github.com/faiqunnabil/clepsydra/redisstore v0.1.0
+	github.com/gopolis/clepsydra v0.1.0
+	github.com/gopolis/clepsydra/grpcgate v0.1.0
+	github.com/gopolis/clepsydra/redisstore v0.1.0
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/redis/go-redis/v9 v9.24.1
 	google.golang.org/grpc v1.85.0

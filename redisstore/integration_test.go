@@ -21,9 +21,9 @@ import (
 	"github.com/testcontainers/testcontainers-go/modules/toxiproxy"
 	"github.com/testcontainers/testcontainers-go/network"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/clepsydratest"
-	"github.com/faiqunnabil/clepsydra/internal/gcra"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/clepsydratest"
+	"github.com/gopolis/clepsydra/internal/gcra"
 )
 
 const defaultImage = "redis:8-alpine"

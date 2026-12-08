@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/memstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/memstore"
 )
 
 func ExampleLimiter() {

@@ -26,9 +26,9 @@ import (
 	ulmemory "github.com/ulule/limiter/v3/drivers/store/memory"
 	"golang.org/x/time/rate"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/memstore"
-	"github.com/faiqunnabil/clepsydra/redisstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/memstore"
+	"github.com/gopolis/clepsydra/redisstore"
 )
 
 const numKeys = 10_000

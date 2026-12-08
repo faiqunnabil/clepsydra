@@ -11,7 +11,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/peer"
 
-	"github.com/faiqunnabil/clepsydra/httpgate"
+	"github.com/gopolis/clepsydra/httpgate"
 )
 
 // IPConfig configures PeerIP. It mirrors httpgate.IPConfig.

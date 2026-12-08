@@ -13,10 +13,10 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/httpgate"
-	"github.com/faiqunnabil/clepsydra/memstore"
-	"github.com/faiqunnabil/clepsydra/redisstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/httpgate"
+	"github.com/gopolis/clepsydra/memstore"
+	"github.com/gopolis/clepsydra/redisstore"
 )
 
 func newHandler(client *redis.Client) (http.Handler, error) {
