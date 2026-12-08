@@ -3,7 +3,7 @@ module github.com/faiqunnabil/clepsydra/prom
 go 1.26.0
 
 require (
-	github.com/faiqunnabil/clepsydra v0.0.0-20261208035303-d221378fcf7d
+	github.com/faiqunnabil/clepsydra v0.0.0-20261208043548-3c98c52dbd04
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/common v0.72.0
 )
