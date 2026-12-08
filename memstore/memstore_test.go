@@ -105,6 +105,22 @@ func TestCleanupDropsExpiredEntries(t *testing.T) {
 	})
 }
 
+func TestCleanupBoundsExpiredKeys(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		s := memstore.New(memstore.WithShards(1), memstore.WithMaxKeys(0))
+		q := clepsydra.Quota{Rate: clepsydra.PerSecond(1000), Burst: 1}
+		peak := 0
+		for i := range 10_000 {
+			mustTake(t, s, fmt.Sprint("k-", i), q, 1)
+			time.Sleep(time.Millisecond)
+			peak = max(peak, s.Len())
+		}
+		if peak > 32 {
+			t.Fatalf("Len() peaked at %d with one live key at a time, want expired keys reclaimed as fast as they arrive", peak)
+		}
+	})
+}
+
 func TestRefundDeletesWhenFull(t *testing.T) {
 	s := memstore.New()
 	q := clepsydra.Quota{Rate: clepsydra.PerHour(1), Burst: 3}
