@@ -21,7 +21,7 @@ body:
     id: version
     attributes:
       label: Clepsydra version and module
-      placeholder: github.com/faiqunnabil/clepsydra v0.1.0
+      placeholder: github.com/gopolis/clepsydra v0.1.0
     validations:
       required: true
   - type: input

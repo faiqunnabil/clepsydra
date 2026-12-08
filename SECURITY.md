@@ -6,7 +6,7 @@ Only the latest minor release receives security fixes while Clepsydra is on v0.x
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/faiqunnabil/clepsydra/security/advisories/new).
+Please do not open a public issue. Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/gopolis/clepsydra/security/advisories/new).
 
 Include the affected module and version, a description of the impact, and steps or code to reproduce. You can expect an acknowledgement within 7 days. Once a fix is available, the advisory is published with credit to the reporter unless you prefer to stay anonymous.
 

@@ -2,8 +2,8 @@
 
 > Per-key rate limiting and adaptive load shedding for Go servers, in one decision per request.
 
-[![CI](https://github.com/faiqunnabil/clepsydra/actions/workflows/ci.yml/badge.svg)](https://github.com/faiqunnabil/clepsydra/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/faiqunnabil/clepsydra.svg)](https://pkg.go.dev/github.com/faiqunnabil/clepsydra)
+[![CI](https://github.com/gopolis/clepsydra/actions/workflows/ci.yml/badge.svg)](https://github.com/gopolis/clepsydra/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/gopolis/clepsydra.svg)](https://pkg.go.dev/github.com/gopolis/clepsydra)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > [!WARNING]
@@ -34,10 +34,10 @@ Pick `x/time/rate` for one in-process bucket, `redis_rate` if you only need a GC
 ## Install
 
 ```sh
-go get github.com/faiqunnabil/clepsydra
-go get github.com/faiqunnabil/clepsydra/redisstore  # Redis or Valkey store
-go get github.com/faiqunnabil/clepsydra/grpcgate    # gRPC interceptors
-go get github.com/faiqunnabil/clepsydra/prom        # Prometheus metrics
+go get github.com/gopolis/clepsydra
+go get github.com/gopolis/clepsydra/redisstore  # Redis or Valkey store
+go get github.com/gopolis/clepsydra/grpcgate    # gRPC interceptors
+go get github.com/gopolis/clepsydra/prom        # Prometheus metrics
 ```
 
 `memstore` and `httpgate` ship with the core module.
@@ -161,7 +161,7 @@ Keys must come from something the client cannot rotate freely: the connection's 
 - [Security](docs/security.md): keys, proxies and hostile traffic
 - [Benchmarks](docs/benchmarks.md): measured costs and comparisons with other libraries
 - [Simulation](docs/simulation.md): load scenarios comparing no protection, static limits and Gradient2
-- [API reference](https://pkg.go.dev/github.com/faiqunnabil/clepsydra)
+- [API reference](https://pkg.go.dev/github.com/gopolis/clepsydra)
 
 ## Requirements
 
