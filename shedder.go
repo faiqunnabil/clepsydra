@@ -115,6 +115,9 @@ func NewShedder(limit Limit, opts ...ShedderOption) (*Shedder, error) {
 	return s, nil
 }
 
+// Name returns the name set with WithShedderName.
+func (s *Shedder) Name() string { return s.name }
+
 // CurrentLimit returns the current concurrency limit.
 func (s *Shedder) CurrentLimit() int { return int(s.current.Load()) }
 

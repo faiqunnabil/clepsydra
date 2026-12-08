@@ -51,6 +51,9 @@ func TestShedderPriorities(t *testing.T) {
 	var shed []clepsydra.ShedEvent
 	s := mustShedder(t, clepsydra.Fixed(10), clepsydra.WithShedderName("api"),
 		clepsydra.WithShedderHooks(&clepsydra.Hooks{OnShed: func(e clepsydra.ShedEvent) { shed = append(shed, e) }}))
+	if s.Name() != "api" {
+		t.Fatalf("Name() = %q, want api", s.Name())
+	}
 	var tokens []clepsydra.Token
 	for range 8 {
 		tok, ok := s.Acquire(clepsydra.PriorityDefault)
