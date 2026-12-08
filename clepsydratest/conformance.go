@@ -17,8 +17,8 @@ import (
 	"github.com/faiqunnabil/clepsydra"
 )
 
-// retryTolerance absorbs real time passing between calls, for stores that
-// use a wall or server clock.
+// retryTolerance absorbs clock granularity for stores that use a wall or
+// server clock, on top of the time measured between calls.
 const retryTolerance = time.Millisecond
 
 // StoreConformance runs the clepsydra.Store contract against stores built
@@ -42,6 +42,7 @@ func StoreConformance(t *testing.T, factory func(t *testing.T) clepsydra.Store) 
 
 	t.Run("BurstThenDeny", func(t *testing.T) {
 		s, key := factory(t), newKey()
+		start := time.Now()
 		for i := int64(1); i <= slow.Burst; i++ {
 			if r := take(t, s, key, slow, 1); !r.Allowed || r.Remaining != slow.Burst-i {
 				t.Fatalf("request %d: got %+v, want allowed with remaining %d", i, r, slow.Burst-i)
@@ -51,8 +52,8 @@ func StoreConformance(t *testing.T, factory func(t *testing.T) clepsydra.Store) 
 		if r.Allowed || r.Remaining != 0 {
 			t.Fatalf("request over burst: got %+v, want denied with remaining 0", r)
 		}
-		if r.RetryAfter > interval || r.RetryAfter < interval-retryTolerance {
-			t.Fatalf("RetryAfter = %v, want %v within %v", r.RetryAfter, interval, retryTolerance)
+		if lower := interval - time.Since(start) - retryTolerance; r.RetryAfter > interval || r.RetryAfter < lower {
+			t.Fatalf("RetryAfter = %v, want between %v and %v", r.RetryAfter, lower, interval)
 		}
 	})
 
