@@ -21,7 +21,7 @@ A laptop under Windows is a noisy environment: turbo boost, background processes
 make bench                      # core micro benchmarks and comparisons, -count 10
 docker run -d -p 6379:6379 redis:8-alpine
 CLEPSYDRA_BENCH_REDIS=localhost:6379 make bench BENCHCOUNT=6
-go run golang.org/x/perf/cmd/benchstat@latest results.txt
+go run golang.org/x/perf/cmd/benchstat@v0.0.0-20261208171149-96dec0409c4f results.txt
 ```
 
 ## Micro benchmarks (PRD §16.1)
