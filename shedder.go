@@ -24,8 +24,7 @@ type Shedder struct {
 	maxWindow  int64
 	minSamples int
 	base       time.Time
-	shards     []windowShard
-	shardMask  int64
+	win        *windowShards
 
 	current     atomic.Int64
 	maxInflight atomic.Int64
@@ -39,6 +38,12 @@ type Shedder struct {
 }
 
 type cacheLinePad [128]byte
+
+// windowShards is held by pointer so that Shedder stays comparable.
+type windowShards struct {
+	shards []windowShard
+	mask   int64
+}
 
 // windowShard holds the open window's samples from a subset of Done calls,
 // so concurrent calls rarely write the same cache line.
@@ -123,10 +128,9 @@ func NewShedder(limit Limit, opts ...ShedderOption) (*Shedder, error) {
 		base:       time.Now(),
 	}
 	n := 1 << bits.Len(uint(min(runtime.GOMAXPROCS(0), 64)-1))
-	s.shards = make([]windowShard, n)
-	s.shardMask = int64(n - 1)
-	for i := range s.shards {
-		s.shards[i].minRTT.Store(math.MaxInt64)
+	s.win = &windowShards{shards: make([]windowShard, n), mask: int64(n - 1)}
+	for i := range s.win.shards {
+		s.win.shards[i].minRTT.Store(math.MaxInt64)
 	}
 	s.shares[PriorityDefault] = cfg.def
 	s.shares[PriorityCritical] = 1
@@ -181,7 +185,7 @@ func (s *Shedder) now() int64 { return int64(time.Since(s.base)) }
 
 func (s *Shedder) done(start int64, sig Signal) {
 	// Concurrent calls see distinct counts, which spreads them over shards.
-	sh := &s.shards[s.inflight.Add(-1)&s.shardMask]
+	sh := &s.win.shards[s.inflight.Add(-1)&s.win.mask]
 	now := s.now()
 	switch sig {
 	case SignalSuccess:
@@ -204,9 +208,9 @@ func (s *Shedder) maybeCloseWindow(now int64) {
 	defer s.mu.Unlock()
 	elapsed := now - s.winStart.Load()
 	var samples, dropped int64
-	for i := range s.shards {
-		samples += s.shards[i].samples.Load()
-		dropped += s.shards[i].dropped.Load()
+	for i := range s.win.shards {
+		samples += s.win.shards[i].samples.Load()
+		dropped += s.win.shards[i].dropped.Load()
 	}
 	if elapsed >= s.minWindow && samples >= int64(s.minSamples) ||
 		elapsed >= s.maxWindow && samples+dropped >= 1 {
@@ -219,8 +223,8 @@ func (s *Shedder) closeWindow(now, elapsed int64) {
 	// so every counted sample's RTT is in the window.
 	var samples, sum, dropped int64
 	minRTT := int64(math.MaxInt64)
-	for i := range s.shards {
-		sh := &s.shards[i]
+	for i := range s.win.shards {
+		sh := &s.win.shards[i]
 		samples += sh.samples.Swap(0)
 		dropped += sh.dropped.Swap(0)
 		sum += sh.sumRTT.Swap(0)

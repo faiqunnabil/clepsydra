@@ -6,10 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08
+
+Core module only; `redisstore`, `grpcgate` and `prom` stay at v0.2.0 and work with it. No API change. Figures compare v0.2.0 and v0.2.1 in alternated benchmark runs on an i5-13420H.
+
 ### Changed
 
-- `memstore` cleans up expired keys in batches on every 16th write of a shard instead of on every write, with the same reclamation rate; `BenchmarkGateAdmit` dropped from 264 ns to 213 ns.
-- `Shedder` records window samples in per-shard atomic counters and takes its mutex only when a window may close: on 12 threads an acquire and release cycle costs 72 ns instead of 160 ns. No API change.
+- `Shedder` records window samples in per-shard atomic counters and takes its mutex only when a window may close. An acquire and release cycle costs 60% less on 12 threads and 40% less on 4; single-threaded cost is unchanged.
+- `memstore` cleans up expired keys in batches on every 16th write of a shard instead of on every write, at the same reclamation rate.
+- Together, a `Gate` decision with a shedder and two memstore rules costs about 20% less.
 
 ## [0.2.0] - 2026-12-08
 
@@ -44,6 +49,7 @@ First release of the core module and of `redisstore`, `grpcgate` and `prom`, all
 - `Shedder.Name`.
 - `redisstore`: Redis and Valkey store running GCRA in one Lua script on the server clock, with key hashing, a configurable prefix and script preloading; tested against Redis 6.2 to 8, Valkey 7.2 to 9 and Redis Cluster.
 
-[Unreleased]: https://github.com/gopolis/clepsydra/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/gopolis/clepsydra/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/gopolis/clepsydra/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/gopolis/clepsydra/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/gopolis/clepsydra/releases/tag/v0.1.0

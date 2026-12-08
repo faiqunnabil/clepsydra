@@ -1,0 +1,140 @@
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 4658851	       259.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 3956913	       272.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4612308	       719.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	12160945	        85.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	15769760	        81.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	12645728	        86.63 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	19182981	        74.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 5437488	       187.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4352905	       277.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 4623530	       264.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4568587	       262.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4563784	       567.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	15168522	        78.61 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	13052571	        80.47 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	15900294	        80.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	14300320	        80.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 5047350	       210.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4226031	       281.5 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 3764829	       293.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4042076	       304.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4391455	       589.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	13692064	        85.97 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	13525789	        86.33 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	16008110	        85.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	13828006	        89.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 5409844	       188.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4309893	       288.8 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 3776634	       292.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4190337	       280.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4456963	       540.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	11462860	        88.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	13695627	        81.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	15227188	        80.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	15616438	        78.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 5136913	       208.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 3925226	       312.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 4513383	       271.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4530595	       267.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4503403	       612.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	16140573	        74.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	17887113	        75.46 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	17522545	        71.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	15115310	        73.56 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 6018654	       192.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4083948	       282.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 3175429	       371.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 3556806	       324.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 3908990	       517.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	18501758	        74.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	15084074	        84.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	14519230	        72.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	13689471	        84.48 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 6899053	       172.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 3450481	       304.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 3957494	       325.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4435413	       267.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4508306	       605.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	16203734	        77.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	15885033	        78.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	15585933	        81.43 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	15522768	        76.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 6574552	       181.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4077614	       256.2 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 4048740	       290.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4243990	       282.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 3835771	       568.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	14473171	        88.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	17009332	        80.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	14553216	        81.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	17163207	        73.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 7325041	       176.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 3704880	       292.7 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 4208304	       274.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 4696348	       299.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 4324334	       614.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	15997184	        80.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	19011345	        76.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	15918158	        74.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	16550422	        71.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 5896077	       186.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4112464	       289.5 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkGateAdmit                	 3674113	       334.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-4              	 3385833	       311.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGateAdmit-12             	 3302554	       521.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	15924580	        72.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	18592947	        77.36 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	14003967	        73.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	15365388	        72.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	 7227435	       173.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 4937028	       251.8 ns/op	       0 B/op	       0 allocs/op
+PASS
