@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/gopolis/clepsydra/actions/workflows/ci.yml/badge.svg)](https://github.com/gopolis/clepsydra/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/gopolis/clepsydra.svg)](https://pkg.go.dev/github.com/gopolis/clepsydra)
+[![Release](https://img.shields.io/github/v/release/gopolis/clepsydra)](https://github.com/gopolis/clepsydra/releases/latest)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gopolis/clepsydra/badge)](https://scorecard.dev/viewer/?uri=github.com/gopolis/clepsydra)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > [!WARNING]
@@ -41,6 +43,8 @@ go get github.com/gopolis/clepsydra/prom        # Prometheus metrics
 ```
 
 `memstore` and `httpgate` ship with the core module.
+
+Coming from v0.1.0? The module moved from `github.com/faiqunnabil/clepsydra` to `github.com/gopolis/clepsydra` in v0.2.0, with no other API change. Replace the import path in your code and `go.mod`, then run `go mod tidy`.
 
 ## Quick start
 
