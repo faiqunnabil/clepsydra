@@ -6,7 +6,7 @@ toolchain go1.26.12
 
 require (
 	github.com/go-chi/chi/v5 v5.5.0
-	github.com/gopolis/clepsydra v0.2.1
+	github.com/gopolis/clepsydra v0.3.0
 	github.com/gopolis/clepsydra/grpcgate v0.2.0
 	github.com/gopolis/clepsydra/redisstore v0.2.0
 	github.com/redis/go-redis/v9 v9.24.1
