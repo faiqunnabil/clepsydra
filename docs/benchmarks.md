@@ -41,7 +41,7 @@ go run golang.org/x/perf/cmd/benchstat@latest results.txt
 | `BenchmarkRedisTake` (local container) | report p50/p99 | see [Redis](#redis) | report | 23 | Reported |
 
 - `BenchmarkGateAdmit` misses its target by about 5%, within this machine's noise; the target was set for a Linux server. It is a shedder cycle plus two limiter calls, so it tracks those benchmarks.
-- `BenchmarkMemstoreTakeParallel` updates existing keys from 12 threads at about 43 million operations a second in total. A CPU profile shows a third of the time in the cleanup that samples the shard for expired keys on every write, and a quarter in shard mutexes, which the cleanup holds longer. Sampling less often is a v0.2 candidate. The first measurement of this benchmark started every goroutine at the same key and let keys expire between visits; it was fixed before these numbers were taken.
+- `BenchmarkMemstoreTakeParallel` updates existing keys from 12 threads at about 43 million operations a second in total. A CPU profile shows a third of the time in the cleanup that samples the shard for expired keys on every write, and a quarter in shard mutexes, which the cleanup holds longer. Sampling less often is a candidate for a later release. The first measurement of this benchmark started every goroutine at the same key and let keys expire between visits; it was fixed before these numbers were taken.
 - The three allocations in the HTTP middleware are the `RateLimit` and `RateLimit-Policy` header values and the header slice; a deny with no rules allocates none.
 
 ## Comparison with other libraries (PRD §16.2)
@@ -106,6 +106,6 @@ One acquire and release cycle with the limit far above in-flight requests, so ev
 | Clepsydra `Shedder` with `Gradient2` | 37.7 ± 17% | 167 ± 5% | 0 |
 | `failsafe-go` `adaptivelimiter` | 197 ± 25% | 286 ± 9% | 1 |
 
-The parallel number is mostly contention on the one mutex that guards a shedder's window accumulator: on 12 threads a cycle costs about 4.5× the serial cost. The v0.1 design takes a mutex first and measures (PRD §10.4); this is significant contention, so per-shard atomic accumulators are planned for v0.2. Even so, one shedder handles about 6 million decisions a second.
+The parallel number is mostly contention on the one mutex that guards a shedder's window accumulator: on 12 threads a cycle costs about 4.5× the serial cost. The v0.1 design takes a mutex first and measures (PRD §10.4); this is significant contention, so per-shard atomic accumulators are planned for a later release. Even so, one shedder handles about 6 million decisions a second.
 
 The two limiters do not have the same algorithm: `failsafe-go` estimates a latency quantile with a t-digest and correlates in-flight with throughput, while `Gradient2` compares short and long average RTT. The comparison is of overhead, not of control quality; the [simulation](simulation.md) shows control quality.
