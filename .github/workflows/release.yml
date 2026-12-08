@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+      - "*/v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Resolve module
+        id: module
+        shell: bash
+        run: |
+          if [[ "$TAG" == */* ]]; then dir="${TAG%/*}"; else dir="."; fi
+          version="${TAG##*/}"
+          if [[ ! "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || [[ ! -f "$dir/go.mod" ]]; then
+            echo "tag $TAG does not name a module version" >&2
+            exit 1
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "path=$(cd "$dir" && go list -m)" >> "$GITHUB_OUTPUT"
+      - name: Test against published dependencies
+        working-directory: ${{ steps.module.outputs.dir }}
+        env:
+          GOWORK: "off"
+        run: go test -count=1 ./...
+      - name: Release notes
+        shell: bash
+        env:
+          VERSION: ${{ steps.module.outputs.version }}
+        run: |
+          awk -v v="${VERSION#v}" '
+            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [[ ! -s notes.md ]]; then
+            echo "CHANGELOG.md has no section for $VERSION" >&2
+            exit 1
+          fi
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+      - name: Warm the module proxy
+        env:
+          MODULE: ${{ steps.module.outputs.path }}
+          VERSION: ${{ steps.module.outputs.version }}
+          GOPROXY: https://proxy.golang.org
+          GOWORK: "off"
+        run: go list -m "$MODULE@$VERSION"
