@@ -1,0 +1,126 @@
+goos: windows
+goarch: amd64
+pkg: github.com/faiqunnabil/clepsydra/bench
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkAllow/clepsydra/serial-12         	 8883958	       154.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/serial-12         	 6875990	       152.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/serial-12         	 8506614	       190.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/serial-12         	 6204685	       192.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/serial-12         	 7374200	       200.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/serial-12         	 6194001	       165.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/parallel-12       	33116329	        36.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/parallel-12       	33074971	        34.22 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/parallel-12       	34764470	        32.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/parallel-12       	38103946	        33.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/parallel-12       	32496986	        34.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/clepsydra/parallel-12       	36721390	        33.40 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/serial-12       	21129661	        58.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/serial-12       	20197735	        79.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/serial-12       	21876492	        61.51 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/serial-12       	22464211	        62.48 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/serial-12       	20699182	        69.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/serial-12       	21275086	        64.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/parallel-12     	108858871	        11.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/parallel-12     	100000000	        11.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/parallel-12     	100000000	        11.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/parallel-12     	88666237	        12.41 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/parallel-12     	99865182	        11.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/x-time-rate/parallel-12     	100000000	        11.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/serial-12         	23734833	        56.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/serial-12         	19709611	        55.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/serial-12         	17744376	        68.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/serial-12         	20503182	        65.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/serial-12         	17312220	        71.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/serial-12         	15722589	        65.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/parallel-12       	119730913	        12.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/parallel-12       	99730726	        10.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/parallel-12       	100000000	        10.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/parallel-12       	122611226	         9.661 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/parallel-12       	122405275	        10.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/sethvargo-go-limiter/parallel-12       	123300633	         9.799 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllow/ulule-limiter/serial-12                	 7531974	       156.2 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/serial-12                	10666638	       133.1 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/serial-12                	 9609594	       151.8 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/serial-12                	 9559620	       119.3 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/serial-12                	 8683324	       150.1 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/serial-12                	11022086	       137.8 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/parallel-12              	42053874	        27.76 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/parallel-12              	42642406	        29.80 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/parallel-12              	41028025	        32.50 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/parallel-12              	41541033	        29.17 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/parallel-12              	42066296	        30.27 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllow/ulule-limiter/parallel-12              	33918042	        32.38 ns/op	      32 B/op	       2 allocs/op
+BenchmarkDeny/clepsydra-12                            	12376477	        92.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/clepsydra-12                            	14218447	        86.73 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/clepsydra-12                            	13606706	       102.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/clepsydra-12                            	13250458	        86.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/clepsydra-12                            	13886991	        87.93 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/clepsydra-12                            	14014843	        89.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/x-time-rate-12                          	23488284	        44.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/x-time-rate-12                          	29535261	        41.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/x-time-rate-12                          	27621956	        60.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/x-time-rate-12                          	21297402	        48.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/x-time-rate-12                          	24464682	        43.54 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/x-time-rate-12                          	28171798	        42.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/sethvargo-go-limiter-12                 	34372036	        36.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/sethvargo-go-limiter-12                 	36525565	        37.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/sethvargo-go-limiter-12                 	25988650	        41.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/sethvargo-go-limiter-12                 	36351298	        37.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/sethvargo-go-limiter-12                 	34625239	        36.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/sethvargo-go-limiter-12                 	37034521	        34.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDeny/ulule-limiter-12                        	13500559	       101.0 ns/op	      24 B/op	       2 allocs/op
+BenchmarkDeny/ulule-limiter-12                        	11049112	        92.85 ns/op	      24 B/op	       2 allocs/op
+BenchmarkDeny/ulule-limiter-12                        	11693330	        89.97 ns/op	      24 B/op	       2 allocs/op
+BenchmarkDeny/ulule-limiter-12                        	12771391	        89.35 ns/op	      24 B/op	       2 allocs/op
+BenchmarkDeny/ulule-limiter-12                        	12907138	        86.05 ns/op	      24 B/op	       2 allocs/op
+BenchmarkDeny/ulule-limiter-12                        	14367007	        86.07 ns/op	      24 B/op	       2 allocs/op
+BenchmarkRedis/clepsydra-redisstore/serial-12         	    4899	    405936 ns/op	    507800 p50-ns	   1643600 p99-ns	    1074 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/serial-12         	    4432	    293440 ns/op	         0 p50-ns	   1277800 p99-ns	    1074 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/serial-12         	    4286	    259969 ns/op	         0 p50-ns	   1046800 p99-ns	    1074 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/serial-12         	    4633	    297646 ns/op	         0 p50-ns	   1420800 p99-ns	    1074 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/serial-12         	    2692	    392131 ns/op	    504200 p50-ns	   1682600 p99-ns	    1074 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/serial-12         	    3314	    331142 ns/op	    336800 p50-ns	   1414700 p99-ns	    1074 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/parallel-12       	   17457	     82485 ns/op	    1075 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/parallel-12       	   17415	     70159 ns/op	    1075 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/parallel-12       	   16195	     68365 ns/op	    1075 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/parallel-12       	   14846	     84471 ns/op	    1075 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/parallel-12       	   13052	     92892 ns/op	    1075 B/op	      23 allocs/op
+BenchmarkRedis/clepsydra-redisstore/parallel-12       	   13651	     99781 ns/op	    1075 B/op	      23 allocs/op
+BenchmarkRedis/redis_rate/serial-12                   	    3388	    331537 ns/op	    376400 p50-ns	   1266000 p99-ns	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/serial-12                   	    4396	    321588 ns/op	    303500 p50-ns	   1250700 p99-ns	     712 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/serial-12                   	    1926	    554573 ns/op	    532700 p50-ns	   2135500 p99-ns	     712 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/serial-12                   	    3381	    348917 ns/op	    502800 p50-ns	   1392800 p99-ns	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/serial-12                   	    3943	    301545 ns/op	         0 p50-ns	   1213400 p99-ns	     712 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/serial-12                   	    4633	    321600 ns/op	         0 p50-ns	   1233700 p99-ns	     712 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/parallel-12                 	   13290	    110412 ns/op	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/parallel-12                 	   12434	     82794 ns/op	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/parallel-12                 	   14378	     85333 ns/op	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/parallel-12                 	   14659	     80414 ns/op	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/parallel-12                 	   13245	     97950 ns/op	     713 B/op	      20 allocs/op
+BenchmarkRedis/redis_rate/parallel-12                 	   10000	    101332 ns/op	     713 B/op	      20 allocs/op
+BenchmarkShedder/clepsydra-gradient2/serial-12        	30581190	        38.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/serial-12        	34609250	        36.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/serial-12        	40240368	        35.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/serial-12        	39602130	        34.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/serial-12        	26161972	        44.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/serial-12        	34262904	        39.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/parallel-12      	 7493344	       159.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/parallel-12      	 7204112	       160.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/parallel-12      	 7374453	       167.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/parallel-12      	 7242025	       166.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/parallel-12      	 7152210	       169.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/clepsydra-gradient2/parallel-12      	 7194283	       171.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/serial-12         	 5999156	       205.8 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/serial-12         	 6750704	       172.5 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/serial-12         	 4382740	       234.9 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/serial-12         	 6452326	       196.9 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/serial-12         	 6030465	       197.7 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/serial-12         	 7796884	       147.2 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/parallel-12       	 5292897	       281.9 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/parallel-12       	 4030534	       289.7 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/parallel-12       	 3932449	       312.0 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/parallel-12       	 4226018	       291.5 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/parallel-12       	 4009600	       269.5 ns/op	      96 B/op	       1 allocs/op
+BenchmarkShedder/failsafe-go-adaptivelimiter/parallel-12       	 4495981	       276.7 ns/op	      96 B/op	       1 allocs/op
+PASS
+ok  	github.com/faiqunnabil/clepsydra/bench	169.473s
