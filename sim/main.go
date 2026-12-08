@@ -34,6 +34,7 @@ func runMain(args []string, stdout io.Writer) error {
 	median := fs.Duration("median", 20*time.Millisecond, "median service time")
 	sigma := fs.Float64("sigma", 0.4, "lognormal sigma of the service time")
 	scale := fs.Float64("scale", 1, "scenario time multiplier; below 1 for quick runs")
+	replot := fs.Bool("replot", false, "redraw charts from existing CSV files without running")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -58,7 +59,14 @@ func runMain(args []string, stdout io.Writer) error {
 	}
 	defer func() { _ = root.Close() }()
 
+	capacity := newServer(*workers, *median, *sigma).capacity()
 	for _, sc := range selected {
+		if *replot {
+			if err := replotScenario(sc, capacity, root); err != nil {
+				return fmt.Errorf("%s: %w", sc.id, err)
+			}
+			continue
+		}
 		if err := runScenario(sc, names, *workers, *median, *sigma, *scale, root, stdout); err != nil {
 			return fmt.Errorf("%s: %w", sc.id, err)
 		}
@@ -75,6 +83,7 @@ func runScenario(sc scenario, names []string, workers int, median time.Duration,
 
 	seconds := int(sc.duration / time.Second)
 	var rows []summary
+	var all []series
 	var capacity float64
 	for i, name := range names {
 		srv := newServer(workers, median, sigma)
@@ -95,6 +104,10 @@ func runScenario(sc scenario, names []string, workers int, median time.Duration,
 			return err
 		}
 		rows = append(rows, summarize(name, sc, scale, samples, secs))
+		all = append(all, series{config: name, secs: secs, ticks: ticks})
+	}
+	if err := writeFile(out, sc.id+".svg", func(w io.Writer) error { return writeChart(w, sc, capacity, all) }); err != nil {
+		return err
 	}
 
 	mdFile, err := out.Create(sc.id + ".md")
@@ -103,4 +116,24 @@ func runScenario(sc scenario, names []string, workers int, median time.Duration,
 	}
 	defer func() { err = errors.Join(err, mdFile.Close()) }()
 	return writeTable(io.MultiWriter(stdout, mdFile), sc, capacity, rows)
+}
+
+func replotScenario(sc scenario, capacity float64, out *os.Root) error {
+	f, err := out.Open(sc.id + ".csv")
+	if err != nil {
+		return err
+	}
+	all, err := readCSV(f)
+	if err = errors.Join(err, f.Close()); err != nil {
+		return err
+	}
+	return writeFile(out, sc.id+".svg", func(w io.Writer) error { return writeChart(w, sc, capacity, all) })
+}
+
+func writeFile(out *os.Root, name string, write func(io.Writer) error) error {
+	f, err := out.Create(name)
+	if err != nil {
+		return err
+	}
+	return errors.Join(write(f), f.Close())
 }

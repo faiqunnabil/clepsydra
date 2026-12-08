@@ -125,6 +125,27 @@ func TestRunMainWritesResults(t *testing.T) {
 			t.Errorf("summary lacks %q:\n%s", want, out.String())
 		}
 	}
+	svg, err := os.ReadFile(filepath.Join(dir, "S5.svg"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n := strings.Count(string(svg), "<polyline"); n < 4 {
+		t.Errorf("chart has %d lines, want goodput and p99 for each of 2 configs", n)
+	}
+	if err := os.Remove(filepath.Join(dir, "S5.svg")); err != nil {
+		t.Fatal(err)
+	}
+	if err := runMain([]string{"-scenario", "S5", "-replot", "-workers", "4", "-median", "2ms", "-out", dir}, &out); err != nil {
+		t.Fatal(err)
+	}
+	replotted, err := os.ReadFile(filepath.Join(dir, "S5.svg"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The CSV rounds latencies to 0.1 ms, so compare structure, not bytes.
+	if got, want := strings.Count(string(replotted), "<polyline"), strings.Count(string(svg), "<polyline"); got != want {
+		t.Errorf("chart redrawn from CSV has %d lines, want %d", got, want)
+	}
 }
 
 func TestRunMainRejectsBadFlags(t *testing.T) {
