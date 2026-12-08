@@ -1,0 +1,19 @@
+pre-commit:
+  commands:
+    fmt:
+      glob: "*.go"
+      run: golangci-lint fmt {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "*.go"
+      run: if git rev-parse -q --verify HEAD >/dev/null; then golangci-lint run --new-from-rev=HEAD ./...; else golangci-lint run ./...; fi
+
+commit-msg:
+  commands:
+    conventional:
+      run: sh scripts/check-commit-msg.sh {1}
+
+pre-push:
+  commands:
+    test:
+      run: if [ $(go env CGO_ENABLED) = 1 ]; then go test -race -count=1 ./...; else echo cgo disabled, running tests without race detector; go test -count=1 ./...; fi

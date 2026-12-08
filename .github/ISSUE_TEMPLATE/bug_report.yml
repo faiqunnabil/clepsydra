@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not behave as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Include the observed and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: A short program or test that shows the problem.
+      render: go
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Clepsydra version and module
+      placeholder: github.com/faiqunnabil/clepsydra v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version and OS
+      placeholder: go1.27.4 linux/amd64
+    validations:
+      required: true
+  - type: input
+    id: store
+    attributes:
+      label: Store backend and version, if relevant
+      placeholder: Valkey 8.1

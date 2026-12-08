@@ -1,0 +1,6 @@
+*.test
+*.out
+*.prof
+/bin/
+/dist/
+testdata/fuzz/**/cache/
