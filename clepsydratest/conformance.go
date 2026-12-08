@@ -201,6 +201,27 @@ func StoreConformance(t *testing.T, factory func(t *testing.T) clepsydra.Store) 
 			t.Fatal("state was lost after the caller reused the key buffer; stores must copy keys they keep")
 		}
 	})
+
+	t.Run("KeyNotRetainedOnUpdate", func(t *testing.T) {
+		s := factory(t)
+		original := newKey()
+		take(t, s, original, slow, 1)
+		buf := []byte(original)
+		view := unsafe.String(unsafe.SliceData(buf), len(buf)) //nolint:gosec // deliberately aliases buf to detect retained keys
+		take(t, s, view, slow, slow.Burst-1)
+		if rf, ok := s.(clepsydra.Refunder); ok {
+			if err := rf.Refund(context.Background(), view, slow, 1); err != nil {
+				t.Fatal(err)
+			}
+			take(t, s, view, slow, 1)
+		}
+		for i := range buf {
+			buf[i] = 'x'
+		}
+		if r := take(t, s, original, slow, 1); r.Allowed {
+			t.Fatal("state was lost after updating an existing key through a reused buffer; assigning to an existing map key replaces the stored string, so stores must not do that with the caller's key")
+		}
+	})
 }
 
 func take(t *testing.T, s clepsydra.Store, key string, q clepsydra.Quota, cost int64) clepsydra.Result {
