@@ -487,7 +487,15 @@ func (d *discardWriter) Header() http.Header         { return d.h }
 func (d *discardWriter) Write(b []byte) (int, error) { return len(b), nil }
 func (d *discardWriter) WriteHeader(int)             {}
 
-func benchSetup(tb testing.TB) (http.Handler, *http.Request, *discardWriter) {
+type benchFixture struct {
+	h     http.Handler
+	r     *http.Request
+	w     *discardWriter
+	gate  *clepsydra.Gate
+	check clepsydra.Check
+}
+
+func benchSetup(tb testing.TB) benchFixture {
 	big := clepsydra.Quota{Rate: clepsydra.PerSecond(1_000_000), Burst: 1 << 30}
 	perIP, err := clepsydra.NewLimiter("per-ip", memstore.New(), big)
 	if err != nil {
@@ -496,35 +504,42 @@ func benchSetup(tb testing.TB) (http.Handler, *http.Request, *discardWriter) {
 	g := newGate(tb, clepsydra.WithShedder(newShedder(tb, 1000)))
 	h := httpgate.Middleware(g, httpgate.WithRules(httpgate.Rule{Limiter: perIP, Key: httpgate.Static("k")}))(
 		http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
-	return h, request("203.0.113.9:4000"), &discardWriter{h: http.Header{}}
+	return benchFixture{h: h, r: request("203.0.113.9:4000"), w: &discardWriter{h: http.Header{}}, gate: g, check: clepsydra.Check{Limiter: perIP, Key: "k"}}
 }
 
+// TestMiddlewareAllocs measures allocations on top of Gate.Admit itself,
+// which allocates in the clepsydradebug and race builds.
 func TestMiddlewareAllocs(t *testing.T) {
-	h, r, w := benchSetup(t)
-	h.ServeHTTP(w, r)
-	if n := testing.AllocsPerRun(1000, func() {
-		clear(w.h)
-		h.ServeHTTP(w, r)
-	}); n > 3 {
-		t.Fatalf("middleware allocates %v times per request, want at most 3", n)
+	f := benchSetup(t)
+	f.h.ServeHTTP(f.w, f.r)
+	gate := testing.AllocsPerRun(1000, func() {
+		a, _ := f.gate.Admit(f.r.Context(), clepsydra.PriorityDefault, f.check)
+		a.Done(clepsydra.SignalSuccess)
+	})
+	total := testing.AllocsPerRun(1000, func() {
+		clear(f.w.h)
+		f.h.ServeHTTP(f.w, f.r)
+	})
+	if total-gate > 3 {
+		t.Fatalf("middleware allocates %v times per request on top of Gate.Admit, want at most 3", total-gate)
 	}
 }
 
 func BenchmarkHTTPMiddleware(b *testing.B) {
-	h, r, w := benchSetup(b)
+	f := benchSetup(b)
 	b.ReportAllocs()
 	for b.Loop() {
-		clear(w.h)
-		h.ServeHTTP(w, r)
+		clear(f.w.h)
+		f.h.ServeHTTP(f.w, f.r)
 	}
 }
 
 func BenchmarkHTTPBaseline(b *testing.B) {
-	_, r, w := benchSetup(b)
+	f := benchSetup(b)
 	h := http.HandlerFunc(func(http.ResponseWriter, *http.Request) {})
 	b.ReportAllocs()
 	for b.Loop() {
-		clear(w.h)
-		h.ServeHTTP(w, r)
+		clear(f.w.h)
+		h.ServeHTTP(f.w, f.r)
 	}
 }
