@@ -93,7 +93,7 @@ The unprotected server queues without bound: once arrivals exceed capacity, late
 
 The unprotected server never recovers within the run: the backlog built during the slowdown keeps latency in the tens of seconds. `static` and `static-2x` recover immediately because their limits never moved.
 
-What this means in practice: Gradient2 protects latency when the server itself is saturated (S2, S4), but it also sheds when a dependency slows down and the server is not saturated, which costs goodput. A `Min` limit at the expected worker count bounds the damage; a shorter `LongWindow` lets the baseline follow a lasting slowdown sooner. Distinguishing "slower" from "overloaded", for example by correlating RTT with in-flight count, is a v0.2 candidate.
+What this means in practice: Gradient2 protects latency when the server itself is saturated (S2, S4), but it also sheds when a dependency slows down and the server is not saturated, which costs goodput. A `Min` limit at the expected worker count bounds the damage; a shorter `LongWindow` lets the baseline follow a lasting slowdown sooner. Distinguishing "slower" from "overloaded", for example by correlating RTT with in-flight count, is a candidate for a later release.
 
 ### S4: 5× spike for 10 seconds
 
