@@ -4,6 +4,7 @@ updates:
     directories:
       - /
       - /redisstore
+      - /grpcgate
     schedule:
       interval: weekly
     commit-message:
