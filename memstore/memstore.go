@@ -27,7 +27,9 @@ const (
 	defaultMaxKeys = 1 << 20
 	defaultShards  = 256
 	evictionSample = 8
-	cleanupSample  = 2
+	// Batched because starting a map iteration is costly; two entries per write keep up with one-off keys.
+	cleanupEvery  = 16
+	cleanupSample = 2 * cleanupEvery
 )
 
 // Store is an in-memory clepsydra.Store. The zero value is not usable;
@@ -51,7 +53,8 @@ type entry struct{ tat int64 }
 type shard struct {
 	mu      sync.Mutex
 	entries map[string]*entry
-	_       [40]byte
+	writes  uint32
+	_       [44]byte
 }
 
 type config struct {
@@ -238,9 +241,12 @@ func (s *Store) evict(sh *shard, now int64) {
 	}
 }
 
-// cleanup inspects a couple of random entries and drops expired ones,
+// cleanup periodically inspects random entries and drops expired ones,
 // bounding memory without a background goroutine.
 func (s *Store) cleanup(sh *shard, keep string, now int64) {
+	if sh.writes++; sh.writes%cleanupEvery != 0 {
+		return
+	}
 	seen := 0
 	for k, e := range sh.entries {
 		if e.tat <= now && k != keep {
