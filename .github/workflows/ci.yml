@@ -115,3 +115,15 @@ jobs:
         with:
           go-version-input: 1.27.x
           work-dir: ${{ matrix.module }}
+
+  ci-passed:
+    if: always()
+    needs: [lint, test, test-modules, fuzz, vuln]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every CI job to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
