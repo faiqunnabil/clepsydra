@@ -38,8 +38,8 @@ github.com/failsafe-go/failsafe-go v0.9.8 h1:NzahTEc+vg6FqCJV0Sy9mgwcaCemB81c8iS
 github.com/failsafe-go/failsafe-go v0.9.8/go.mod h1:wMKUFRbxxjWwvwhJttSiim9BaQssrlZV4lk0IwPkwUc=
 github.com/faiqunnabil/clepsydra v0.1.0 h1:jDEp1sM3FksWcAD5EtZDFuLipc/SbAqPT5WkcLjExfU=
 github.com/faiqunnabil/clepsydra v0.1.0/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
-github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208044215-b3fe72d7ebfa h1:sWNOtfd5eaF1CIbqpaQSKVjnHnp53Y929oRL1J3yor0=
-github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208044215-b3fe72d7ebfa/go.mod h1:trkD8uPGGjRj9wgqat6JxiThZYYDEhIW2mcQjqkqlX8=
+github.com/faiqunnabil/clepsydra/redisstore v0.1.0 h1:Q9wi4iNiS42ir9mwx4Z451BFkOZhY4pkbs6PLkjMRQw=
+github.com/faiqunnabil/clepsydra/redisstore v0.1.0/go.mod h1:CCz5dJgPV9PkRW2rWWOzsNaqAP0xuGiKQfX+2w1v7p4=
 github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
 github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
 github.com/go-logr/logr v1.4.3 h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI=

@@ -34,10 +34,10 @@ github.com/ebitengine/purego v0.10.1 h1:dewVBCBT2GaMu1SrNTYxQhgQBethzfhiwvZiLGP/
 github.com/ebitengine/purego v0.10.1/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
 github.com/faiqunnabil/clepsydra v0.1.0 h1:jDEp1sM3FksWcAD5EtZDFuLipc/SbAqPT5WkcLjExfU=
 github.com/faiqunnabil/clepsydra v0.1.0/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
-github.com/faiqunnabil/clepsydra/grpcgate v0.0.0-20261208043520-d8ee2e227212 h1:U78ojagMGArFNqV1oi0LfQOUlN8e0wM0q7bIr/hQXcA=
-github.com/faiqunnabil/clepsydra/grpcgate v0.0.0-20261208043520-d8ee2e227212/go.mod h1:NPlO4tg7B49JSXftcxCPGck9IPNkxtnFVLFW70LZOc0=
-github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208043520-d8ee2e227212 h1:BBCW1vy0SLeJ1Pv2tN8kw64WUWF1x6OlFEqqeFnvo0A=
-github.com/faiqunnabil/clepsydra/redisstore v0.0.0-20261208043520-d8ee2e227212/go.mod h1:trkD8uPGGjRj9wgqat6JxiThZYYDEhIW2mcQjqkqlX8=
+github.com/faiqunnabil/clepsydra/grpcgate v0.1.0 h1:p6Yeuv/6IaonfX7zTK/9MgmoOQNZRTKSnV/KH5lkLD0=
+github.com/faiqunnabil/clepsydra/grpcgate v0.1.0/go.mod h1:igolk8s1+VZGwXnyEM0/WRAlGc4rOjSmh+OebFgDsek=
+github.com/faiqunnabil/clepsydra/redisstore v0.1.0 h1:Q9wi4iNiS42ir9mwx4Z451BFkOZhY4pkbs6PLkjMRQw=
+github.com/faiqunnabil/clepsydra/redisstore v0.1.0/go.mod h1:CCz5dJgPV9PkRW2rWWOzsNaqAP0xuGiKQfX+2w1v7p4=
 github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
 github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
 github.com/go-chi/chi/v5 v5.5.0 h1:xdKQ1dJmVJsmgahrXSKhUx8NyVPzpwdlyrrQFpMPJgg=

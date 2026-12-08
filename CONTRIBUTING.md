@@ -51,6 +51,19 @@ The hooks format staged Go files, lint new issues, validate the commit message a
 
 Clepsydra follows [Semantic Versioning](https://semver.org/). While on v0.x, patch releases never break the API; breaking changes only land in minor releases, with a migration note in the changelog.
 
+Every pull request gets an API report in the "API diff" job summary: changes against the base branch and since the last release baseline in `api/`.
+
+## Releasing
+
+1. Move the `Unreleased` entries in CHANGELOG.md to a new version section and merge it.
+2. Tag the core on `main` (`vX.Y.Z`) and push the tag. The release workflow tests the module, publishes the GitHub release from the changelog section and warms the module proxy.
+3. Update every satellite module's `require` of the core to the new version, merge, then tag `redisstore/vX.Y.Z`, `grpcgate/vX.Y.Z` and `prom/vX.Y.Z` on that merge.
+4. Store the new API baseline for each released module:
+
+   ```sh
+   cd <module> && apidiff -m -w <repo>/api/<name>.vX.Y.Z <module path>
+   ```
+
 ## Code of conduct
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
