@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
+First release of the core module and of `redisstore`, `grpcgate` and `prom`, all tagged v0.1.0.
+
 ### Added
 
 - `Rate`, `Quota` and quota validation.
@@ -27,4 +31,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Shedder.Name`.
 - `redisstore`: Redis and Valkey store running GCRA in one Lua script on the server clock, with key hashing, a configurable prefix and script preloading; tested against Redis 6.2 to 8, Valkey 7.2 to 9 and Redis Cluster.
 
-[Unreleased]: https://github.com/faiqunnabil/clepsydra/commits/main
+[Unreleased]: https://github.com/faiqunnabil/clepsydra/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/faiqunnabil/clepsydra/releases/tag/v0.1.0
