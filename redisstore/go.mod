@@ -2,6 +2,8 @@ module github.com/gopolis/clepsydra/redisstore
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/Shopify/toxiproxy/v2 v2.12.0
 	github.com/gopolis/clepsydra v0.2.0

@@ -2,6 +2,8 @@ module github.com/gopolis/clepsydra/prom
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/gopolis/clepsydra v0.2.0
 	github.com/prometheus/client_golang v1.25.0
