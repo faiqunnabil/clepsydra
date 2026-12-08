@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `memstore` cleans up expired keys in batches on every 16th write of a shard instead of on every write, with the same reclamation rate; `BenchmarkGateAdmit` dropped from 264 ns to 213 ns.
 - `Shedder` records window samples in per-shard atomic counters and takes its mutex only when a window may close: on 12 threads an acquire and release cycle costs 72 ns instead of 160 ns. No API change.
 
 ## [0.2.0] - 2026-12-08
