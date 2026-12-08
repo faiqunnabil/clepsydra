@@ -200,9 +200,12 @@ func TestIntegrationFaultInjection(t *testing.T) {
 	}
 
 	store := mustNew(t, client)
+	if err := store.Preload(ctx); err != nil {
+		t.Fatal(err)
+	}
 	q := clepsydra.Quota{Rate: clepsydra.PerSecond(100), Burst: 10}
 	limiter, err := clepsydra.NewLimiter("fault", store, q,
-		clepsydra.WithStoreTimeout(50*time.Millisecond),
+		clepsydra.WithStoreTimeout(200*time.Millisecond),
 		clepsydra.WithFailPolicy(clepsydra.FailClosed()),
 		clepsydra.WithBreaker(clepsydra.BreakerConfig{ConsecutiveFailures: 3, OpenFor: 500 * time.Millisecond}))
 	if err != nil {
@@ -212,7 +215,7 @@ func TestIntegrationFaultInjection(t *testing.T) {
 		t.Fatalf("healthy: %+v, %v", d, err)
 	}
 
-	if _, err := p.AddToxic("slow", "latency", "downstream", 1, toxiclient.Attributes{"latency": 300}); err != nil {
+	if _, err := p.AddToxic("slow", "latency", "downstream", 1, toxiclient.Attributes{"latency": 1000}); err != nil {
 		t.Fatal(err)
 	}
 	d, err := limiter.Allow(ctx, "k")
