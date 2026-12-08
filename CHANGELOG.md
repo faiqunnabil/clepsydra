@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `Gradient2` no longer shrinks the limit below the point where cuts stop lowering latency. When three consecutive reductions leave the RTT where it was, as with a slower dependency, it takes the current RTT as its baseline and restores the earlier one once latency falls back. In the simulated 3× dependency slowdown (S3), goodput during the slowdown rose from 235 to 483 req/s and recovery time fell from 11 s to 0, with no change in the other scenarios.
+
 ## [0.2.1] - 2026-12-08
 
 Core module only; `redisstore`, `grpcgate` and `prom` stay at v0.2.0 and work with it. No API change. Figures compare v0.2.0 and v0.2.1 in alternated benchmark runs on an i5-13420H.
