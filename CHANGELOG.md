@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+Core module only; `redisstore`, `grpcgate` and `prom` stay at v0.2.0 and work with it. No API change, but the default `Gradient2` behaves differently under a slower dependency, hence the minor version.
+
 ### Changed
 
 - `Gradient2` no longer shrinks the limit below the point where cuts stop lowering latency. When three consecutive reductions leave the RTT where it was, as with a slower dependency, it takes the current RTT as its baseline and restores the earlier one once latency falls back. In the simulated 3× dependency slowdown (S3), goodput during the slowdown rose from 235 to 483 req/s and recovery time fell from 11 s to 0, with no change in the other scenarios.
@@ -53,7 +57,8 @@ First release of the core module and of `redisstore`, `grpcgate` and `prom`, all
 - `Shedder.Name`.
 - `redisstore`: Redis and Valkey store running GCRA in one Lua script on the server clock, with key hashing, a configurable prefix and script preloading; tested against Redis 6.2 to 8, Valkey 7.2 to 9 and Redis Cluster.
 
-[Unreleased]: https://github.com/gopolis/clepsydra/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/gopolis/clepsydra/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/gopolis/clepsydra/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/gopolis/clepsydra/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/gopolis/clepsydra/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/gopolis/clepsydra/releases/tag/v0.1.0
