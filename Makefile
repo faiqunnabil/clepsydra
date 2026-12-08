@@ -1,4 +1,4 @@
-MODULES := . redisstore
+MODULES := . redisstore grpcgate
 REDIS_IMAGES := redis:6.2-alpine redis:7.4-alpine redis:8-alpine valkey/valkey:7.2-alpine valkey/valkey:8.1-alpine valkey/valkey:9-alpine
 
 .PHONY: all work fmt lint test test-race test-integration cover fuzz vuln tidy hooks
