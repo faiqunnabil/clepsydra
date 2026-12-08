@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 // slo is the latency under which a successful request counts as goodput.

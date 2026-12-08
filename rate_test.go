@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 func TestRateConstructors(t *testing.T) {

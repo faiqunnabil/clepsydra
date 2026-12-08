@@ -18,8 +18,8 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/clepsydratest"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/clepsydratest"
 )
 
 const clusterImage = "grokzen/redis-cluster:7.2.5"

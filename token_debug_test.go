@@ -7,7 +7,7 @@ package clepsydra_test
 import (
 	"testing"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 const debugBuild = true

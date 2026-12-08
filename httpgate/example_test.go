@@ -8,9 +8,9 @@ import (
 	"net/http/httptest"
 	"net/netip"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/httpgate"
-	"github.com/faiqunnabil/clepsydra/memstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/httpgate"
+	"github.com/gopolis/clepsydra/memstore"
 )
 
 func ExampleMiddleware() {

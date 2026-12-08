@@ -33,7 +33,7 @@ The hooks format staged Go files, lint new issues, validate the commit message a
 
 ## Project rules
 
-- **The core module has no dependencies.** `github.com/faiqunnabil/clepsydra` must not have any `require` in `go.mod`, including for tests. Third-party dependencies belong in satellite modules such as `redisstore` or `grpcgate`, and each new one needs a justification in the pull request.
+- **The core module has no dependencies.** `github.com/gopolis/clepsydra` must not have any `require` in `go.mod`, including for tests. Third-party dependencies belong in satellite modules such as `redisstore` or `grpcgate`, and each new one needs a justification in the pull request.
 - **No allocations on the hot path.** Changes to GCRA, stores, `Limiter`, `Shedder` or `Gate` must keep the `testing.AllocsPerRun` tests at zero.
 - **No goroutines in the core.** The core package never starts background goroutines.
 - **Use the standard `time` package.** Do not add clock interfaces; tests use `testing/synctest`.

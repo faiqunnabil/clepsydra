@@ -24,10 +24,10 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/clepsydratest"
-	"github.com/faiqunnabil/clepsydra/grpcgate"
-	"github.com/faiqunnabil/clepsydra/memstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/clepsydratest"
+	"github.com/gopolis/clepsydra/grpcgate"
+	"github.com/gopolis/clepsydra/memstore"
 )
 
 func TestMain(m *testing.M) { goleak.VerifyTestMain(m) }

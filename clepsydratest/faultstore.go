@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 // FaultStore wraps a store and injects errors and latency, to test fail

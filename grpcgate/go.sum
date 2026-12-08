@@ -1,11 +1,11 @@
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/faiqunnabil/clepsydra v0.1.0 h1:jDEp1sM3FksWcAD5EtZDFuLipc/SbAqPT5WkcLjExfU=
-github.com/faiqunnabil/clepsydra v0.1.0/go.mod h1:D+IbyPSRMW4FOm6bCtdzG3tc34hQygxHrIFzRec5Uco=
 github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
 github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
+github.com/gopolis/clepsydra v0.1.1-0.20261208093511-ed9af888bdc4 h1:6TfiR7RMZ2YGZkP8M0eYN9cxhxZwgTmKZsIW46vq0qE=
+github.com/gopolis/clepsydra v0.1.1-0.20261208093511-ed9af888bdc4/go.mod h1:E6B7FNy6swBY+huXuVn89upTQGXBOiGajj4nusYg1PM=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/stretchr/testify v1.8.0 h1:pSgiaMZlXftHpm5L7V1+rVB+AZJydKsMxsQBIJw4PKk=

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 // HeaderFormat selects which rate limit headers are written.

@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/faiqunnabil/clepsydra"
+	"github.com/gopolis/clepsydra"
 )
 
 // KeyFunc extracts a rate limit key from a request. ok false skips the

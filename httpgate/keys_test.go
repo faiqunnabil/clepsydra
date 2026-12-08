@@ -9,7 +9,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/faiqunnabil/clepsydra/httpgate"
+	"github.com/gopolis/clepsydra/httpgate"
 )
 
 func mustClientIP(t testing.TB, cfg httpgate.IPConfig) httpgate.KeyFunc {

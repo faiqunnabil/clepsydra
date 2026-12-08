@@ -38,7 +38,7 @@ for m in . redisstore grpcgate prom; do
 	echo
 	(cd "$root/$m" && apidiff -m -w "$tmp/new" "$path")
 	if [ -f "$tmp/base/$m/go.mod" ]; then
-		(cd "$tmp/base/$m" && apidiff -m -w "$tmp/old" "$path")
+		(cd "$tmp/base/$m" && apidiff -m -w "$tmp/old" "$(go list -m)")
 		report "Against ${base}" "$tmp/old" "$tmp/new"
 	else
 		echo "New module."

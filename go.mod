@@ -1,3 +1,3 @@
-module github.com/faiqunnabil/clepsydra
+module github.com/gopolis/clepsydra
 
 go 1.26.0

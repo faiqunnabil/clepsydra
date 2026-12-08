@@ -28,4 +28,4 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/faiqunnabil/clepsydra
+        - github.com/gopolis/clepsydra

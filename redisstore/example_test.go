@@ -8,8 +8,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/redisstore"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/redisstore"
 )
 
 func ExampleNew() {

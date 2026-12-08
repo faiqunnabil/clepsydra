@@ -8,9 +8,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/faiqunnabil/clepsydra"
-	"github.com/faiqunnabil/clepsydra/memstore"
-	"github.com/faiqunnabil/clepsydra/prom"
+	"github.com/gopolis/clepsydra"
+	"github.com/gopolis/clepsydra/memstore"
+	"github.com/gopolis/clepsydra/prom"
 )
 
 func Example() {

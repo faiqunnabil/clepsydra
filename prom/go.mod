@@ -1,9 +1,9 @@
-module github.com/faiqunnabil/clepsydra/prom
+module github.com/gopolis/clepsydra/prom
 
 go 1.26.0
 
 require (
-	github.com/faiqunnabil/clepsydra v0.1.0
+	github.com/gopolis/clepsydra v0.1.1-0.20261208093511-ed9af888bdc4
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/common v0.74.0
 	go.uber.org/goleak v1.3.0
