@@ -6,6 +6,7 @@ package redisstore
 
 import (
 	"context"
+	"errors"
 	"io"
 	"net"
 	"os"
@@ -78,8 +79,8 @@ func startCluster(t *testing.T) *redis.ClusterClient {
 
 	deadline := time.Now().Add(time.Minute)
 	for {
-		info, err := client.ClusterInfo(ctx).Result()
-		if err == nil && strings.Contains(info, "cluster_state:ok") {
+		err := clusterReady(ctx, client)
+		if err == nil {
 			return client
 		}
 		if time.Now().After(deadline) {
@@ -96,4 +97,30 @@ func TestIntegrationCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	clepsydratest.StoreConformance(t, func(*testing.T) clepsydra.Store { return s })
+}
+
+// clusterReady reports whether every node sees a healthy cluster and a
+// key in each master's slots can be written, so slot ownership has
+// propagated to all nodes.
+func clusterReady(ctx context.Context, client *redis.ClusterClient) error {
+	client.ReloadState(ctx)
+	err := client.ForEachShard(ctx, func(ctx context.Context, node *redis.Client) error {
+		info, err := node.ClusterInfo(ctx).Result()
+		if err != nil {
+			return err
+		}
+		if !strings.Contains(info, "cluster_state:ok") {
+			return errors.New("cluster_state not ok")
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	for _, k := range []string{"a", "b", "c", "d", "e", "f"} {
+		if err := client.Set(ctx, "ready:"+k, 1, time.Second).Err(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
