@@ -44,8 +44,6 @@ go get github.com/gopolis/clepsydra/prom        # Prometheus metrics
 
 `memstore` and `httpgate` ship with the core module.
 
-Coming from v0.1.0? The module moved from `github.com/faiqunnabil/clepsydra` to `github.com/gopolis/clepsydra` in v0.2.0, with no other API change. Replace the import path in your code and `go.mod`, then run `go mod tidy`.
-
 ## Quick start
 
 A `net/http` server with a per-IP limit of 60 requests a minute (bursts of 20) and adaptive load shedding. The full program is [examples/stdlib](examples/stdlib/main.go).
