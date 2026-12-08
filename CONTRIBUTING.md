@@ -6,7 +6,7 @@ Thanks for your interest. This document explains how to set up the project and w
 
 You need:
 
-- Go 1.26 or newer
+- Go 1.26 or newer; each `go.mod` names a patched toolchain, which `go` downloads when yours is older
 - [golangci-lint](https://golangci-lint.run/) v2
 - [lefthook](https://github.com/evilmartians/lefthook) for Git hooks
 - GNU Make
@@ -63,6 +63,11 @@ Every pull request gets an API report in the "API diff" job summary: changes aga
    ```sh
    cd <module> && apidiff -m -w <repo>/api/<name>.vX.Y.Z <module path>
    ```
+
+## Maintenance
+
+- When Go ships a patch release, raise the `toolchain` line of every `go.mod` (`go mod edit -toolchain=goX.Y.Z`). Scanners read the standard library version from it, so a stale line reports fixed vulnerabilities. Keep the `go` line at the oldest supported release.
+- Tools run with `go install` or `go run` in workflows and the Makefile are pinned to exact versions. Dependabot does not update them; raise them by hand.
 
 ## Code of conduct
 
