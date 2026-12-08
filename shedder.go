@@ -5,6 +5,8 @@ package clepsydra
 import (
 	"errors"
 	"math"
+	"math/bits"
+	"runtime"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -22,17 +24,30 @@ type Shedder struct {
 	maxWindow  int64
 	minSamples int
 	base       time.Time
+	shards     []windowShard
+	shardMask  int64
 
-	inflight    atomic.Int64
 	current     atomic.Int64
 	maxInflight atomic.Int64
+	winStart    atomic.Int64
 
-	mu       sync.Mutex
-	winStart int64
-	sumRTT   int64
-	samples  int
-	minRTT   int64
-	dropped  int
+	_        cacheLinePad
+	inflight atomic.Int64
+	_        cacheLinePad
+
+	mu sync.Mutex
+}
+
+type cacheLinePad [128]byte
+
+// windowShard holds the open window's samples from a subset of Done calls,
+// so concurrent calls rarely write the same cache line.
+type windowShard struct {
+	minRTT  atomic.Int64
+	sumRTT  atomic.Int64
+	samples atomic.Int64
+	dropped atomic.Int64
+	_       [96]byte
 }
 
 type shedderConfig struct {
@@ -106,7 +121,12 @@ func NewShedder(limit Limit, opts ...ShedderOption) (*Shedder, error) {
 		maxWindow:  int64(cfg.maxWindow),
 		minSamples: cfg.minSamples,
 		base:       time.Now(),
-		minRTT:     math.MaxInt64,
+	}
+	n := 1 << bits.Len(uint(min(runtime.GOMAXPROCS(0), 64)-1))
+	s.shards = make([]windowShard, n)
+	s.shardMask = int64(n - 1)
+	for i := range s.shards {
+		s.shards[i].minRTT.Store(math.MaxInt64)
 	}
 	s.shares[PriorityDefault] = cfg.def
 	s.shares[PriorityCritical] = 1
@@ -160,41 +180,67 @@ func (s *Shedder) raiseMaxInflight(n int64) {
 func (s *Shedder) now() int64 { return int64(time.Since(s.base)) }
 
 func (s *Shedder) done(start int64, sig Signal) {
-	s.inflight.Add(-1)
+	// Concurrent calls see distinct counts, which spreads them over shards.
+	sh := &s.shards[s.inflight.Add(-1)&s.shardMask]
 	now := s.now()
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	switch sig {
 	case SignalSuccess:
 		rtt := max(now-start, 0)
-		s.sumRTT += rtt
-		s.samples++
-		s.minRTT = min(s.minRTT, rtt)
+		for m := sh.minRTT.Load(); rtt < m && !sh.minRTT.CompareAndSwap(m, rtt); m = sh.minRTT.Load() {
+		}
+		sh.sumRTT.Add(rtt)
+		sh.samples.Add(1)
 	case SignalDropped:
-		s.dropped++
+		sh.dropped.Add(1)
 	}
-	elapsed := now - s.winStart
-	if elapsed >= s.minWindow && s.samples >= s.minSamples ||
-		elapsed >= s.maxWindow && s.samples+s.dropped >= 1 {
+	if now-s.winStart.Load() >= s.minWindow {
+		s.maybeCloseWindow(now)
+	}
+}
+
+// maybeCloseWindow holds s.mu, so Limit.Update is never concurrent.
+func (s *Shedder) maybeCloseWindow(now int64) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	elapsed := now - s.winStart.Load()
+	var samples, dropped int64
+	for i := range s.shards {
+		samples += s.shards[i].samples.Load()
+		dropped += s.shards[i].dropped.Load()
+	}
+	if elapsed >= s.minWindow && samples >= int64(s.minSamples) ||
+		elapsed >= s.maxWindow && samples+dropped >= 1 {
 		s.closeWindow(now, elapsed)
 	}
 }
 
-// closeWindow runs with s.mu held, so Limit.Update is never concurrent.
 func (s *Shedder) closeWindow(now, elapsed int64) {
+	// Samples are swapped before the sums and minimums they were added after,
+	// so every counted sample's RTT is in the window.
+	var samples, sum, dropped int64
+	minRTT := int64(math.MaxInt64)
+	for i := range s.shards {
+		sh := &s.shards[i]
+		samples += sh.samples.Swap(0)
+		dropped += sh.dropped.Swap(0)
+		sum += sh.sumRTT.Swap(0)
+		minRTT = min(minRTT, sh.minRTT.Swap(math.MaxInt64))
+	}
+	s.winStart.Store(now)
+
 	old := int(s.current.Load())
 	w := Window{
 		Limit:       old,
-		Samples:     s.samples,
-		Dropped:     s.dropped,
+		Samples:     int(samples),
+		Dropped:     int(dropped),
 		MaxInFlight: int(s.maxInflight.Swap(s.inflight.Load())),
 		Duration:    time.Duration(elapsed),
 	}
-	if s.samples > 0 {
-		w.MinRTT = time.Duration(s.minRTT)
-		w.AvgRTT = time.Duration(s.sumRTT / int64(s.samples))
+	if samples > 0 {
+		avg := sum / samples
+		w.AvgRTT = time.Duration(avg)
+		w.MinRTT = time.Duration(min(minRTT, avg))
 	}
-	s.winStart, s.sumRTT, s.samples, s.dropped, s.minRTT = now, 0, 0, 0, math.MaxInt64
 
 	next := max(1, s.limit.Update(w))
 	s.current.Store(int64(next))

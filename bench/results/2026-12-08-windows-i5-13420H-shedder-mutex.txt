@@ -1,0 +1,54 @@
+goos: windows
+goarch: amd64
+pkg: github.com/gopolis/clepsydra
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkShedderAcquireDone       	42679716	        25.83 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	46695877	        25.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	47115176	        26.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	46307730	        27.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	47001499	        27.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	46637620	        25.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	44209153	        26.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone       	44166847	        27.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	46678257	        26.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	46777971	        26.09 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	45792262	        26.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	45411712	        35.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	39012706	        29.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	47188545	        26.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	47125723	        26.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-4     	47279647	        26.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	46323639	        25.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	45115155	        25.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	46314520	        25.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	46428488	        25.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	46830181	        26.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	46676079	        25.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	47081718	        26.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderAcquireDone-12    	45880854	        26.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	45865423	        26.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	46884705	        26.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	46236360	        25.99 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	44208175	        26.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	47553943	        26.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	45602656	        26.36 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	47122207	        26.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel          	45653761	        26.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	19054756	        75.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	18927504	        74.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	16019179	        78.40 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	17135341	        73.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	17194833	        66.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	19605183	        75.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	17222374	        76.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-4        	18607996	        75.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 8240716	       151.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7460376	       160.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7544440	       160.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7608198	       159.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7741326	       160.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7595436	       158.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7491304	       160.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkShedderParallel-12       	 7483726	       160.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/gopolis/clepsydra	64.421s

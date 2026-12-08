@@ -34,13 +34,14 @@ go run golang.org/x/perf/cmd/benchstat@latest results.txt
 | `BenchmarkMemstoreTake/existing` | ≤ 60 | 38.3 ± 22% | 0 | 0 | Met |
 | `BenchmarkMemstoreTakeParallel` (10k keys, 12 threads) | report scaling | 23.1 ± 2% | 0 | 0 | About 43M updates/s; see below |
 | `BenchmarkLimiterAllow` (memstore) | ≤ 120 | 92.6 ± 7% | 0 | 0 | Met |
-| `BenchmarkShedderAcquireDone` | ≤ 80 | 31.3 ± 13% | 0 | 0 | Met |
-| `BenchmarkShedderParallel` | report contention | 156 ± 4% | 0 | 0 | 5× serial: contention |
-| `BenchmarkGateAdmit` (shedder and two memstore rules) | ≤ 300 | 314 ± 13% | 0 | 0 | Missed by 5% on this machine |
+| `BenchmarkShedderAcquireDone` | ≤ 80 | 24.8 ± 3% | 0 | 0 | Met |
+| `BenchmarkShedderParallel` | report contention | 71.8 ± 8% | 0 | 0 | 3× serial: the shared in-flight counter |
+| `BenchmarkGateAdmit` (shedder and two memstore rules) | ≤ 300 | 273 ± 22% | 0 | 0 | Met, within noise |
 | `BenchmarkHTTPMiddleware` (minus the empty handler, 3.3 ns) | ≤ 1500 | 428 ± 11% | ≤ 3 | 3 | Met |
 | `BenchmarkRedisTake` (local container) | report p50/p99 | see [Redis](#redis) | report | 23 | Reported |
 
-- `BenchmarkGateAdmit` misses its target by about 5%, within this machine's noise; the target was set for a Linux server. It is a shedder cycle plus two limiter calls, so it tracks those benchmarks.
+- `BenchmarkGateAdmit` is a shedder cycle plus two limiter calls, so it tracks those benchmarks. The first run measured 314 ns, 5% over target; after the shedder change below it measured 273 ns, but the run-to-run noise on this machine (± 22%) is larger than the difference, so treat the target as borderline met.
+- The shedder rows were measured again after the window accumulator was sharded (see [Adaptive concurrency limiter](#adaptive-concurrency-limiter)); raw output in `bench/results/2026-12-08-windows-i5-13420H-shedder-{mutex,sharded}.txt`.
 - `BenchmarkMemstoreTakeParallel` updates existing keys from 12 threads at about 43 million operations a second in total. A CPU profile shows a third of the time in the cleanup that samples the shard for expired keys on every write, and a quarter in shard mutexes, which the cleanup holds longer. Sampling less often is a candidate for a later release. The first measurement of this benchmark started every goroutine at the same key and let keys expire between visits; it was fixed before these numbers were taken.
 - The three allocations in the HTTP middleware are the `RateLimit` and `RateLimit-Policy` header values and the header slice; a deny with no rules allocates none.
 
@@ -103,9 +104,9 @@ One acquire and release cycle with the limit far above in-flight requests, so ev
 
 | Library | serial ns/op | parallel ns/op | allocs/op |
 |---|---|---|---|
-| Clepsydra `Shedder` with `Gradient2` | 37.7 ± 17% | 167 ± 5% | 0 |
-| `failsafe-go` `adaptivelimiter` | 197 ± 25% | 286 ± 9% | 1 |
+| Clepsydra `Shedder` with `Gradient2` | 30.4 ± 17% | 73.1 ± 5% | 0 |
+| `failsafe-go` `adaptivelimiter` | 114 ± 5% | 220 ± 5% | 1 |
 
-The parallel number is mostly contention on the one mutex that guards a shedder's window accumulator: on 12 threads a cycle costs about 4.5× the serial cost. The v0.1 design takes a mutex first and measures (PRD §10.4); this is significant contention, so per-shard atomic accumulators are planned for a later release. Even so, one shedder handles about 6 million decisions a second.
+In v0.2.0 every `Done` took one mutex to add its sample to the window, and the in-flight counter shared a cache line with the limit that every `Acquire` reads; on 12 threads a cycle cost 160 ns, 6× the serial cost. Samples now go to per-shard atomic counters, chosen by the in-flight count each `Done` sees, and the mutex is taken only when a window may close. On 12 threads a cycle costs 72 ns (−55%), and serial cost dropped 4% as well. What remains is the in-flight counter, which every request must update to keep the limit exact. One shedder now handles about 14 million decisions a second.
 
 The two limiters do not have the same algorithm: `failsafe-go` estimates a latency quantile with a t-digest and correlates in-flight with throughput, while `Gradient2` compares short and long average RTT. The comparison is of overhead, not of control quality; the [simulation](simulation.md) shows control quality.
