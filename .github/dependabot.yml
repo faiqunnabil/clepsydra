@@ -5,6 +5,7 @@ updates:
       - /
       - /redisstore
       - /grpcgate
+      - /prom
     schedule:
       interval: weekly
     commit-message:
