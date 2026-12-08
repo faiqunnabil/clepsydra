@@ -1,0 +1,8 @@
+Too Many Requests
+Cache-Control: no-store
+Content-Type: application/problem+json
+Ratelimit: "tenant \"a\\b\"";a=0;w=1
+Ratelimit-Policy: "tenant \"a\\b\"";q=1;w=1
+Retry-After: 1
+
+{"type":"https://iana.org/assignments/http-problem-types#quota-exceeded","title":"Request cannot be satisfied as assigned quota has been exceeded","status":429,"violated-policies":["tenant \"a\\b\""]}
