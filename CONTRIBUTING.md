@@ -64,6 +64,8 @@ Every pull request gets an API report in the "API diff" job summary: changes aga
    cd <module> && apidiff -m -w <repo>/api/<name>.vX.Y.Z <module path>
    ```
 
+A satellite can also be released on its own, for example to raise a vulnerable dependency. Give it a changelog section headed `## [<module>/X.Y.Z]`; the release workflow takes a satellite tag's notes from that section and falls back to the shared `## [X.Y.Z]` section of a joint release.
+
 ## Maintenance
 
 - When Go ships a patch release, raise the `toolchain` line of every `go.mod` (`go mod edit -toolchain=goX.Y.Z`). Scanners read the standard library version from it, so a stale line reports fixed vulnerabilities. Keep the `go` line at the oldest supported release.
