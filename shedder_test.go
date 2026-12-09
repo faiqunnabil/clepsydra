@@ -221,7 +221,12 @@ func TestShedderInvariantsUnderStress(t *testing.T) {
 	if s.InFlight() != 0 {
 		t.Errorf("InFlight = %d after all tokens finished", s.InFlight())
 	}
-	if after := runtime.NumGoroutine(); after > before {
+	// Finished goroutines may still be exiting after wg.Wait returns.
+	after := runtime.NumGoroutine()
+	for deadline := time.Now().Add(time.Second); after > before && time.Now().Before(deadline); after = runtime.NumGoroutine() {
+		time.Sleep(time.Millisecond)
+	}
+	if after > before {
 		t.Errorf("goroutines grew from %d to %d", before, after)
 	}
 }
