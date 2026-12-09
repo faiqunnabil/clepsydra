@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [redisstore/0.2.1] - 2026-12-09
+
+`redisstore` only. No API change.
+
+### Security
+
+- Raises the minimum `github.com/klauspost/compress` to v1.20.2 (GO-2026-6865) and `golang.org/x/crypto` to v0.60.0 (GO-2026-5932). `redisstore` does not use the affected packages; the bump clears vulnerability scanner reports in projects that depend on it.
+
+## [grpcgate/0.2.1] - 2026-12-09
+
+`grpcgate` only. No API change.
+
+### Security
+
+- Raises the minimum `golang.org/x/net` to v0.62.0 (GO-2026-6860, GO-2026-6866). `grpcgate` does not use the affected `x/net/html` package; the bump clears vulnerability scanner reports in projects that depend on it.
+
 ## [0.3.0] - 2026-12-09
 
 Core module only; `redisstore`, `grpcgate` and `prom` stay at v0.2.0 and work with it. No API change, but the default `Gradient2` behaves differently under a slower dependency, hence the minor version.
@@ -58,6 +74,8 @@ First release of the core module and of `redisstore`, `grpcgate` and `prom`, all
 - `redisstore`: Redis and Valkey store running GCRA in one Lua script on the server clock, with key hashing, a configurable prefix and script preloading; tested against Redis 6.2 to 8, Valkey 7.2 to 9 and Redis Cluster.
 
 [Unreleased]: https://github.com/gopolis/clepsydra/compare/v0.3.0...HEAD
+[redisstore/0.2.1]: https://github.com/gopolis/clepsydra/compare/redisstore/v0.2.0...redisstore/v0.2.1
+[grpcgate/0.2.1]: https://github.com/gopolis/clepsydra/compare/grpcgate/v0.2.0...grpcgate/v0.2.1
 [0.3.0]: https://github.com/gopolis/clepsydra/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/gopolis/clepsydra/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/gopolis/clepsydra/compare/v0.1.0...v0.2.0
