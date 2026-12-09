@@ -45,7 +45,10 @@ jobs:
       fail-fast: false
       matrix:
         go: [1.26.x, 1.27.x]
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
+        include:
+          - go: 1.27.x
+            os: ubuntu-24.04-arm
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,6 +57,29 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
+      - name: Check core has no dependencies
+        shell: bash
+        run: "! grep -q '^require' go.mod"
+      - name: Test
+        shell: bash
+        run: go test -race -count=1 -coverprofile=coverage.out ./...
+      - name: Test debug build
+        shell: bash
+        run: go test -count=1 -tags clepsydradebug ./...
+      - name: Coverage
+        shell: bash
+        run: go tool cover -func=coverage.out | tail -n 1
+
+  # macOS arm64 runners are often unavailable; ci-passed tolerates this job being cancelled for lack of a runner.
+  test-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
       - name: Check core has no dependencies
         shell: bash
         run: "! grep -q '^require' go.mod"
@@ -118,12 +144,20 @@ jobs:
 
   ci-passed:
     if: always()
-    needs: [lint, test, test-modules, fuzz, vuln]
+    needs: [lint, test, test-macos, test-modules, fuzz, vuln]
     runs-on: ubuntu-latest
     steps:
       - name: Require every CI job to succeed
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          REQUIRED: >-
+            ${{ needs.lint.result }} ${{ needs.test.result }} ${{ needs.test-modules.result }}
+            ${{ needs.fuzz.result }} ${{ needs.vuln.result }}
+          MACOS: ${{ needs.test-macos.result }}
         run: |
-          echo "$RESULTS"
-          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
+          echo "required: $REQUIRED, macos: $MACOS"
+          for r in $REQUIRED; do [ "$r" = success ] || exit 1; done
+          case "$MACOS" in
+            success) ;;
+            cancelled) echo "::warning::macOS tests did not run, most likely because no runner was available" ;;
+            *) exit 1 ;;
+          esac
