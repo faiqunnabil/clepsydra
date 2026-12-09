@@ -45,12 +45,17 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ steps.module.outputs.version }}
+          DIR: ${{ steps.module.outputs.dir }}
         run: |
-          awk -v v="${VERSION#v}" '
-            index($0, "## [" v "]") == 1 { found = 1; next }
-            found && /^## \[/ { exit }
-            found { print }
-          ' CHANGELOG.md > notes.md
+          section() {
+            awk -v v="$1" '
+              index($0, "## [" v "]") == 1 { found = 1; next }
+              found && /^## \[/ { exit }
+              found { print }
+            ' CHANGELOG.md > notes.md
+          }
+          if [[ "$DIR" != "." ]]; then section "$DIR/${VERSION#v}"; fi
+          if [[ ! -s notes.md ]]; then section "${VERSION#v}"; fi
           if [[ ! -s notes.md ]]; then
             echo "CHANGELOG.md has no section for $VERSION" >&2
             exit 1
